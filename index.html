@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série & Films for Life</title>
+<meta name="description" content="Regardez gratuitement les derniers films et séries en streaming HD">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23E50914' width='100' height='100' rx='20'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='serif' font-weight='bold'>S</text></svg>">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@latest/latin-600-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@latest/latin-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@latest/latin-800-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-900-normal.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1/dist/iife/sdk.min.js"></script>
+<style>
+:root{
+  --bg:#050505;
+  --bg-2:#0d0d0d;
+  --bg-3:#151515;
+  --bg-4:#1a1a1a;
+  --red:#E50914;
+  --red-dark:#B20710;
+  --red-glow:rgba(229,9,20,.4);
+  --gold:#C9A24B;
+  --gold-light:#E8D5A0;
+  --text:#fff;
+  --text-2:#b3b3b3;
+  --text-3:#666;
+  --shadow:0 20px 60px rgba(0,0,0,.8);
+  --shadow-sm:0 10px 30px rgba(0,0,0,.5);
+  --radius:12px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --glass:rgba(255,255,255,.05);
+  --glass-border:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+h3{font-size:clamp(1.1rem,2vw,1.4rem)}
+p{color:var(--text-2)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+section{padding:60px 0;position:relative}
+@media(max-width:768px){section{padding:40px 0}.container{padding:0 16px}}
+
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,rgba(5,5,5,.98) 0%,rgba(5,5,5,.85) 100%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--glass-border);transition:all .3s}
+.header.scrolled{background:rgba(5,5,5,.98);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1400px;margin:0 auto;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer;transition:transform .3s}
+.logo:hover{transform:scale(1.03)}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#E50914 0%,#B20710 50%,#8B0000 100%);display:grid;place-items:center;color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:18px;box-shadow:0 6px 18px var(--red-glow);flex-shrink:0;position:relative;overflow:hidden}
+.logo-mark::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);animation:shine 3s infinite}
+@keyframes shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-text span{font-size:16px;font-weight:800;background:linear-gradient(135deg,#fff 0%,#ccc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-text small{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all .3s;position:relative;padding:6px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:12px;transition:all .3s;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,#E50914 0%,#B20710 100%);color:#fff;box-shadow:0 6px 20px var(--red-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--red-glow)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.3);color:var(--text);background:transparent}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:var(--text)}
+.btn-gold{background:linear-gradient(135deg,#C9A24B 0%,#B8892F 100%);color:#000;box-shadow:0 6px 20px rgba(201,162,75,.3)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-lg{padding:14px 28px;font-size:14px}
+.btn-sm{padding:8px 16px;font-size:11px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:38px;height:38px;border-radius:10px;background:var(--bg-3);align-items:center;justify-content:center;color:var(--text)}
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:640px){.header-actions .btn-outline{display:none}.burger{display:flex}.logo-text span{font-size:14px}.header-inner{padding:12px 16px}}
+
+.mobile-menu{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#050505 0%,#0d0d0d 100%);padding:24px;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.mobile-menu ul a{display:block;padding:14px 18px;border-radius:12px;font-size:16px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all .3s}
+.mobile-menu ul a:hover{background:var(--bg-3);color:var(--text);transform:translateX(8px)}
+.mobile-menu .btn{width:100%;justify-content:center;margin-top:12px}
+
+.hero{padding:110px 0 50px;background:radial-gradient(ellipse at 50% 0%,rgba(229,9,20,.12) 0%,transparent 60%),linear-gradient(180deg,#050505 0%,#0a0a0a 100%);position:relative;overflow:hidden}
+.hero-content{position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,rgba(229,9,20,.2) 0%,rgba(178,7,16,.2) 100%);border:1px solid rgba(229,9,20,.3);color:var(--red);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;backdrop-filter:blur(10px);animation:fadeInUp .8s}
+.hero-badge i{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hero h1{margin-bottom:18px;animation:fadeInUp .8s .1s both;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.hero h1 .highlight{background:linear-gradient(135deg,#E50914 0%,#FF6B6B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.hero-sub{font-size:16px;color:var(--text-2);margin-bottom:32px;max-width:600px;line-height:1.7;margin-left:auto;margin-right:auto;animation:fadeInUp .8s .2s both}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeInUp .8s .3s both}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;margin-top:40px;animation:fadeInUp .8s .4s both}
+.hero-stat{position:relative;text-align:center}
+.hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:900;background:linear-gradient(135deg,#fff 0%,#ccc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.hero-stat span{font-size:11px;color:var(--text-3);margin-top:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600;display:block}
+.hero-stat::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--red)}
+
+.hero-image-wrapper{margin-top:50px;max-width:700px;margin-left:auto;margin-right:auto;position:relative;animation:fadeInUp .8s .5s both}
+.hero-image-wrapper::before{content:'';position:absolute;inset:-20px;background:radial-gradient(ellipse at center,rgba(229,9,20,.3) 0%,transparent 70%);filter:blur(40px);z-index:0}
+.hero-image{position:relative;z-index:1;border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px var(--red-glow);border:2px solid var(--glass-border);aspect-ratio:16/9}
+.hero-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hero-image:hover img{transform:scale(1.05)}
+.hero-image-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.8) 100%);display:flex;align-items:flex-end;padding:20px;z-index:2}
+.hero-image-overlay .play-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 12px 32px var(--red-glow);cursor:pointer;transition:all .3s;animation:playPulse 2s infinite}
+@keyframes playPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+.hero-image-overlay .play-overlay:hover{transform:translate(-50%,-50%) scale(1.15)}
+.hero-image-overlay .img-label{font-size:12px;color:var(--text-2);font-weight:600;letter-spacing:1px}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.welcome-section{padding:50px 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);position:relative}
+.welcome-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,var(--red) 50%,transparent 100%)}
+.welcome-box{max-width:900px;margin:0 auto;background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius-xl);padding:40px;border:1px solid var(--glass-border);text-align:center;position:relative;overflow:hidden}
+.welcome-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--gold) 50%,var(--red) 100%)}
+.welcome-box .welcome-icon{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,rgba(229,9,20,.2) 0%,rgba(201,162,75,.2) 100%);border:2px solid var(--red);display:grid;place-items:center;margin:0 auto 20px;font-size:28px;color:var(--red)}
+.welcome-box h2{font-size:26px;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#ccc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-box p{font-size:15px;color:var(--text-2);line-height:1.8;max-width:700px;margin:0 auto 24px}
+.welcome-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}
+.welcome-feature{background:var(--bg-4);border-radius:var(--radius);padding:18px 14px;border:1px solid var(--glass-border);transition:all .3s}
+.welcome-feature:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 30px rgba(229,9,20,.2)}
+.welcome-feature i{font-size:22px;color:var(--red);margin-bottom:10px;display:block}
+.welcome-feature strong{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.welcome-feature span{font-size:11px;color:var(--text-3)}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--glass-border)}
+.section-head h2{font-size:22px;font-weight:900;position:relative;display:inline-flex;align-items:center;gap:10px}
+.section-head h2::before{content:'';width:4px;height:26px;background:linear-gradient(180deg,var(--red) 0%,var(--red-dark) 100%);border-radius:2px}
+.section-head .view-all{font-size:13px;color:var(--text-2);cursor:pointer;font-weight:600;transition:all .3s;display:inline-flex;align-items:center;gap:6px}
+.section-head .view-all:hover{color:var(--red);transform:translateX(6px)}
+
+.featured{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);padding:50px 0;position:relative}
+.featured-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+@media(max-width:900px){.featured-grid{grid-template-columns:1fr}}
+.featured-main{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;cursor:pointer;min-height:280px;box-shadow:var(--shadow);transition:transform .5s}
+.featured-main:hover{transform:scale(1.01)}
+.featured-main img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.featured-main:hover img{transform:scale(1.08)}
+.featured-main .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.95) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.featured-main .overlay h2{font-size:24px;margin-bottom:8px;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+.featured-main .overlay p{font-size:13px;color:var(--text-2);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.featured-main .overlay .btn{align-self:flex-start}
+.featured-side{display:flex;flex-direction:column;gap:12px}
+.featured-item{display:flex;gap:12px;background:var(--bg-3);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .4s;border:1px solid var(--glass-border)}
+.featured-item:hover{background:var(--bg-4);transform:translateX(6px);border-color:var(--red);box-shadow:0 8px 24px rgba(229,9,20,.2)}
+.featured-item img{width:70px;height:100px;object-fit:cover;flex-shrink:0;transition:transform .4s}
+.featured-item:hover img{transform:scale(1.08)}
+.featured-item-info{padding:10px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.featured-item-info h4{font-size:13px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured-item-info p{font-size:11px;color:var(--text-3)}
+.featured-item-info .rating{color:var(--gold);font-size:10px;margin-top:4px}
+
+.movies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+@media(max-width:480px){.movies-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.movie-card{background:var(--bg-2);border-radius:var(--radius);overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative;border:1px solid var(--glass-border)}
+.movie-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.8),0 0 30px var(--red-glow);border-color:var(--red);z-index:10}
+.movie-poster{aspect-ratio:2/3;position:relative;overflow:hidden;background:var(--bg-3)}
+.movie-poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.movie-card:hover .movie-poster img{transform:scale(1.1)}
+.movie-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.95) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;opacity:0;transition:opacity .3s}
+.movie-card:hover .movie-overlay{opacity:1}
+.movie-overlay .play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);display:grid;place-items:center;color:#fff;font-size:16px;margin-bottom:8px;box-shadow:0 6px 18px var(--red-glow);transition:transform .3s;align-self:center}
+.movie-card:hover .play-btn{animation:playPulse2 1.5s infinite}
+@keyframes playPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.movie-overlay .movie-title{font-size:13px;font-weight:700;margin-bottom:3px;text-align:center}
+.movie-overlay .movie-meta{font-size:10px;color:var(--text-2);text-align:center}
+.movie-badge{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;z-index:2;backdrop-filter:blur(10px);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.movie-badge.new{background:linear-gradient(135deg,#00C853 0%,#009624 100%);color:#fff}
+.movie-badge.series{background:linear-gradient(135deg,#2196F3 0%,#1565C0 100%);color:#fff}
+.movie-badge.hd{background:linear-gradient(135deg,var(--gold) 0%,#B8892F 100%);color:#000;top:8px;right:8px;left:auto;font-size:8px;padding:3px 6px}
+.movie-info{padding:10px}
+.movie-info h3{font-size:13px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie-info .meta{font-size:10px;color:var(--text-3);display:flex;gap:8px;align-items:center}
+.movie-info .meta i{color:var(--gold);font-size:9px}
+
+.page{display:none}
+.page.active{display:block}
+
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.9);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s}
+.modal-overlay.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius-lg);max-width:460px;width:100%;max-height:90vh;overflow-y:auto;padding:32px;position:relative;border:1px solid var(--glass-border);box-shadow:0 40px 80px rgba(0,0,0,.8);animation:slideUp .4s}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--bg-4);display:grid;place-items:center;color:var(--text);cursor:pointer;transition:all .3s;border:1px solid var(--glass-border)}
+.modal-close:hover{background:var(--red);transform:rotate(90deg)}
+.modal h2{font-size:24px;margin-bottom:6px;font-weight:900}
+.modal .sub{color:var(--text-2);font-size:13px;margin-bottom:24px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--text-2);text-transform:uppercase;letter-spacing:1px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--glass-border);background:var(--bg-4);color:var(--text);font-family:inherit;font-size:13px;transition:all .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--red);background:var(--bg-3);box-shadow:0 0 0 3px var(--red-glow)}
+.form-group input::placeholder{color:var(--text-3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.modal .btn{width:100%;justify-content:center;margin-top:10px}
+.alert{padding:12px 14px;border-radius:10px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.alert-ok{background:rgba(0,200,83,.1);color:#00C853;border:1px solid rgba(0,200,83,.3)}
+.alert-err{background:rgba(229,9,20,.1);color:var(--red);border:1px solid rgba(229,9,20,.3)}
+.alert-warn{background:rgba(255,152,0,.1);color:#FF9800;border:1px solid rgba(255,152,0,.3)}
+.alert-info{background:rgba(33,150,243,.1);color:#2196F3;border:1px solid rgba(33,150,243,.3)}
+.modal-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--text-2)}
+.modal-switch a{color:var(--red);font-weight:700;cursor:pointer;transition:color .3s}
+.modal-switch a:hover{color:var(--gold)}
+
+.dash{padding:110px 0 60px;background:var(--bg);min-height:100vh}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:14px}
+.dash-head h1{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:900}
+.dash-head h1 span{background:linear-gradient(135deg,var(--red) 0%,#FF6B6B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.dash-stat{background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius);padding:20px;border:1px solid var(--glass-border);position:relative;overflow:hidden;transition:all .3s}
+.dash-stat:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 15px 30px rgba(229,9,20,.2)}
+.dash-stat::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--red) 0%,var(--gold) 100%)}
+.dash-stat i{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,rgba(229,9,20,.2) 0%,rgba(178,7,16,.2) 100%);color:var(--red);display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+.dash-stat strong{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:900;background:linear-gradient(135deg,#fff 0%,#ccc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.dash-stat span{font-size:11px;color:var(--text-3);margin-top:6px;display:block;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--glass-border)}
+.dash-card h3{font-size:16px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.dash-card h3 i{color:var(--red)}
+
+.admin{padding:110px 0 60px;background:var(--bg);min-height:100vh}
+.admin-card{background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--glass-border);margin-bottom:20px}
+.admin-card h3{font-size:18px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.admin-card h3 i{color:var(--red)}
+.admin-tabs{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;flex-wrap:wrap;padding-bottom:4px}
+.admin-tab{padding:10px 18px;border-radius:999px;background:var(--bg-3);border:1px solid var(--glass-border);font-size:13px;font-weight:700;color:var(--text-2);white-space:nowrap;cursor:pointer;transition:all .3s}
+.admin-tab.active{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;border-color:var(--red);box-shadow:0 6px 20px var(--red-glow)}
+.admin-tab:hover:not(.active){background:var(--bg-4);color:var(--text)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--glass-border)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{background:var(--bg-4);padding:14px;text-align:left;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3)}
+.data-table td{padding:14px;border-top:1px solid var(--glass-border);font-size:12px;vertical-align:middle}
+.data-table tr{transition:background .3s}
+.data-table tr:hover{background:var(--bg-4)}
+.table-actions{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{width:32px;height:32px;border-radius:8px;background:var(--bg-4);display:inline-grid;place-items:center;color:var(--text-2);cursor:pointer;transition:all .3s;font-size:12px;border:1px solid var(--glass-border)}
+.icon-btn:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-2px)}
+.icon-btn.danger:hover{background:#EF4444;border-color:#EF4444}
+.icon-btn.success:hover{background:#00C853;border-color:#00C853}
+.empty-state{text-align:center;padding:50px 20px;color:var(--text-3)}
+.empty-state i{font-size:56px;margin-bottom:16px;opacity:.3;display:block}
+.empty-state p{font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.badge-active{background:rgba(0,200,83,.15);color:#00C853;border:1px solid rgba(0,200,83,.3)}
+.badge-disabled{background:rgba(255,152,0,.15);color:#FF9800;border:1px solid rgba(255,152,0,.3)}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+
+.toast{position:fixed;top:90px;right:20px;z-index:600;background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius);padding:14px 18px;box-shadow:0 20px 60px rgba(0,0,0,.8);border:1px solid var(--glass-border);border-left:4px solid var(--red);display:flex;align-items:center;gap:12px;transform:translateX(400px);transition:transform .4s cubic-bezier(.4,0,.2,1);max-width:320px}
+.toast.show{transform:translateX(0)}
+.toast i{color:var(--red);font-size:18px}
+.toast strong{display:block;font-size:13px;font-weight:700}
+.toast span{font-size:11px;color:var(--text-3)}
+
+.player-page{padding:100px 0 50px;background:#000;min-height:100vh}
+.player-cinema{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:1000;display:none;align-items:center;justify-content:center}
+.player-cinema.active{display:flex}
+.player-cinema .video-container{width:100%;height:100%;position:relative}
+.player-cinema .video-container iframe{width:100%;height:100%;border:0}
+.player-cinema .close-cinema{position:fixed;top:20px;right:20px;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.8);border:2px solid var(--red);color:var(--text);display:grid;place-items:center;font-size:18px;cursor:pointer;z-index:1001;transition:all .3s}
+.player-cinema .close-cinema:hover{background:var(--red);transform:rotate(90deg)}
+.player-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1100px;margin:0 auto}
+.video-wrap{background:#000;border-radius:var(--radius-lg);overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.9);aspect-ratio:16/9;border:2px solid var(--glass-border)}
+.video-container{position:relative;width:100%;height:100%;background:#000}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-placeholder{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 50%,#0a0a0a 100%);gap:16px;transition:all .3s}
+.video-placeholder:hover{background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 50%,#1a1a1a 100%)}
+.video-placeholder .play-btn{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);display:grid;place-items:center;font-size:30px;box-shadow:0 10px 30px var(--red-glow),0 0 60px var(--red-glow);transition:all .4s;position:relative}
+.video-placeholder .play-btn::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--red);opacity:.5;animation:ripple 2s infinite}
+@keyframes ripple{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+.video-placeholder:hover .play-btn{transform:scale(1.12);box-shadow:0 14px 40px var(--red-glow),0 0 80px var(--red-glow)}
+.video-placeholder p{color:var(--text-2);font-size:14px;font-weight:600}
+.video-placeholder .fullscreen-hint{position:absolute;bottom:16px;right:16px;font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:999px;backdrop-filter:blur(10px)}
+.movie-details{background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--glass-border);max-width:1100px;margin:24px auto 0}
+.movie-details h2{font-size:26px;margin-bottom:12px;font-weight:900}
+.movie-details .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.movie-details .meta-row span{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:6px;background:var(--bg-4);padding:6px 12px;border-radius:999px;border:1px solid var(--glass-border)}
+.movie-details .meta-row span i{color:var(--gold)}
+.movie-details .desc{font-size:14px;color:var(--text-2);margin-bottom:20px;line-height:1.7}
+.movie-details .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.footer{background:linear-gradient(180deg,var(--bg-2) 0%,#000 100%);border-top:1px solid var(--glass-border);padding:50px 0 24px;position:relative}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,var(--red) 50%,transparent 100%)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand p{color:var(--text-3);font-size:13px;margin:14px 0 18px;max-width:300px;line-height:1.7}
+.footer h4{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer ul a{color:var(--text-3);font-size:13px;cursor:pointer;transition:all .3s}
+.footer ul a:hover{color:var(--red);transform:translateX(6px)}
+.footer-bottom{border-top:1px solid var(--glass-border);padding-top:20px;text-align:center;font-size:12px;color:var(--text-3)}
+
+.float-wa{position:fixed;bottom:20px;right:20px;z-index:90;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 28px var(--red-glow);transition:all .3s;animation:float 3s ease-in-out infinite}
+.float-wa:hover{transform:scale(1.1) translateY(-4px)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.config-banner{background:linear-gradient(135deg,#FF9800 0%,#F57C00 100%);color:#000;padding:12px 20px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:101;box-shadow:0 4px 20px rgba(255,152,0,.4)}
+.config-banner:hover{background:linear-gradient(135deg,#F57C00 0%,#E65100 100%)}
+.db-status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1px}
+.db-status.appwrite{background:rgba(33,150,243,.15);color:#2196F3;border:1px solid rgba(33,150,243,.3)}
+.db-status.local{background:rgba(255,152,0,.15);color:#FF9800;border:1px solid rgba(255,152,0,.3)}
+.db-status::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+
+.config-form{background:var(--bg-3);border-radius:var(--radius);padding:20px;margin-bottom:16px;border:1px solid var(--glass-border)}
+.config-form h4{font-size:15px;font-weight:800;margin-bottom:14px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.config-note{font-size:11px;color:var(--text-2);margin-bottom:14px;padding:12px;background:rgba(33,150,243,.05);border-left:3px solid #2196F3;border-radius:6px;line-height:1.8}
+.config-note code{background:var(--bg);padding:2px 6px;border-radius:3px;font-family:'Courier New',monospace;font-size:10px;color:var(--gold)}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--red-dark)}
+</style>
+</head>
+<body>
+
+<div class="config-banner" id="configBanner" onclick="openConfigModal()" style="display:none">
+  <i class="fas fa-cog"></i>
+  <span>⚙️ Configurer Appwrite - Cliquez ici pour connecter votre base de données cloud</span>
+</div>
+
+<header class="header" id="mainHeader"><div class="header-inner">
+  <a class="logo" onclick="go('home');return false;"><div class="logo-mark">S</div><div class="logo-text"><span>Série & Films</span><small>for Life</small></div></a>
+  <nav class="nav"><ul class="nav-links">
+    <li><a onclick="go('home');return false;">Accueil</a></li>
+    <li><a onclick="scrollToSection('movies');return false;">Films</a></li>
+    <li><a onclick="scrollToSection('series');return false;">Séries</a></li>
+    <li><a onclick="scrollToSection('new');return false;">Nouveautés</a></li>
+  </ul></nav>
+  <div class="header-actions">
+    <span id="dbStatusBadge" class="db-status local"><i class="fas fa-hdd"></i> Local</span>
+    <button class="btn btn-outline" onclick="openModal('login')"><i class="fas fa-sign-in-alt"></i> CONNEXION</button>
+    <button class="btn btn-primary" onclick="openModal('register')"><i class="fas fa-user-plus"></i> S'INSCRIRE</button>
+    <button class="burger" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+  </div>
+</div></header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head"><div class="logo"><div class="logo-mark">S</div><div class="logo-text"><span>Série & Films</span><small>for Life</small></div></div><button class="burger" onclick="toggleMobile()"><i class="fas fa-times"></i></button></div>
+  <ul>
+    <li><a onclick="go('home');toggleMobile()">Accueil</a></li>
+    <li><a onclick="scrollToSection('movies');toggleMobile()">Films</a></li>
+    <li><a onclick="scrollToSection('series');toggleMobile()">Séries</a></li>
+    <li><a onclick="scrollToSection('new');toggleMobile()">Nouveautés</a></li>
+  </ul>
+  <button class="btn btn-outline" style="margin-top:20px" onclick="openModal('login');toggleMobile()"><i class="fas fa-sign-in-alt"></i> SE CONNECTER</button>
+  <button class="btn btn-primary" onclick="openModal('register');toggleMobile()"><i class="fas fa-user-plus"></i> S'INSCRIRE</button>
+</div>
+
+<div class="page active" id="page-home">
+<section class="hero"><div class="container">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-play"></i> Streaming HD Gratuit</div>
+    <h1>Regardez les derniers <span class="highlight">Films & Séries</span> en streaming</h1>
+    <p class="hero-sub">Des milliers de films et séries disponibles gratuitement en HD. Inscrivez-vous et commencez à regarder dès maintenant sur tous vos appareils.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="openModal('register')"><i class="fas fa-user-plus"></i> S'INSCRIRE GRATUITEMENT</button>
+      <button class="btn btn-outline btn-lg" onclick="openModal('login')"><i class="fas fa-sign-in-alt"></i> SE CONNECTER</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="statMovies">0</strong><span>Films</span></div>
+      <div class="hero-stat"><strong id="statSeries">0</strong><span>Séries</span></div>
+      <div class="hero-stat"><strong id="statUsers">0</strong><span>Membres</span></div>
+      <div class="hero-stat"><strong>4K</strong><span>Qualité</span></div>
+    </div>
+  </div>
+  <div class="hero-image-wrapper">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80" alt="Cinéma">
+      <div class="hero-image-overlay">
+        <div class="play-overlay"><i class="fas fa-play" style="margin-left:4px"></i></div>
+        <div class="img-label"><i class="fas fa-film" style="margin-right:6px"></i>Des milliers de films et séries vous attendent</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="welcome-section"><div class="container">
+  <div class="welcome-box">
+    <div class="welcome-icon"><i class="fas fa-film"></i></div>
+    <h2>Bienvenue sur Série & Films for Life</h2>
+    <p>Votre plateforme de streaming gratuite pour découvrir les derniers films et séries en qualité HD. Inscrivez-vous gratuitement et accédez à un catalogue riche et varié, mis à jour chaque jour.</p>
+    <div class="welcome-features">
+      <div class="welcome-feature">
+        <i class="fas fa-film"></i>
+        <strong>Films récents</strong>
+        <span>Dernières sorties</span>
+      </div>
+      <div class="welcome-feature">
+        <i class="fas fa-tv"></i>
+        <strong>Séries complètes</strong>
+        <span>Toutes les saisons</span>
+      </div>
+      <div class="welcome-feature">
+        <i class="fas fa-mobile-alt"></i>
+        <strong>Multi-appareils</strong>
+        <span>Phone, Tablette, PC</span>
+      </div>
+      <div class="welcome-feature">
+        <i class="fas fa-download"></i>
+        <strong>Téléchargement</strong>
+        <span>Hors ligne disponible</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="featured"><div class="container">
+  <div class="section-head"><h2>🔥 À la une</h2></div>
+  <div class="featured-grid" id="featuredGrid"></div>
+</div></section>
+
+<section id="new"><div class="container">
+  <div class="section-head"><h2>🆕 Nouveautés</h2><span class="view-all" onclick="scrollToSection('movies')">Voir tout <i class="fas fa-arrow-right"></i></span></div>
+  <div class="movies-grid" id="newGrid"></div>
+</div></section>
+
+<section id="movies"><div class="container">
+  <div class="section-head"><h2>🎬 Films</h2><span class="view-all">Voir tout <i class="fas fa-arrow-right"></i></span></div>
+  <div class="movies-grid" id="moviesGrid"></div>
+</div></section>
+
+<section id="series"><div class="container">
+  <div class="section-head"><h2>📺 Séries</h2><span class="view-all">Voir tout <i class="fas fa-arrow-right"></i></span></div>
+  <div class="movies-grid" id="seriesGrid"></div>
+</div></section>
+</div>
+
+<div class="page" id="page-dashboard">
+  <section class="dash"><div class="container">
+    <div class="dash-head">
+      <div><h1>BIENVENUE, <span id="dashName">MEMBRE</span> 👋</h1><p style="color:var(--text-2);margin-top:6px;font-size:14px">Profitez de tous nos films et séries en HD sur tous vos appareils.</p></div>
+      <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+    </div>
+    <div id="dashStatusBanner"></div>
+    <div class="dash-stats" id="dashStats"></div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3><i class="fas fa-fire"></i> FILMS & SÉRIES DISPONIBLES</h3>
+        <div id="dashMovies"></div>
+      </div>
+      <div class="dash-card">
+        <h3><i class="fas fa-user"></i> MON COMPTE</h3>
+        <div style="font-size:13px;color:var(--text-2)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--glass-border)"><span><i class="fas fa-envelope" style="color:var(--red);margin-right:8px"></i>Email</span><strong id="dashEmail" style="color:var(--text)">—</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--glass-border)"><span><i class="fas fa-calendar" style="color:var(--red);margin-right:8px"></i>Membre depuis</span><strong id="dashSince" style="color:var(--text)">—</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--glass-border)"><span><i class="fas fa-clock" style="color:var(--red);margin-right:8px"></i>Dernière connexion</span><strong id="dashLastLogin" style="color:var(--text)">—</strong></div>
+          <div style="display:flex;justify-content:space-between"><span><i class="fas fa-mobile-alt" style="color:var(--red);margin-right:8px"></i>Appareils connectés</span><strong id="dashDevices" style="color:var(--text)">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div class="page" id="page-player">
+  <section class="player-page"><div class="container">
+    <div style="margin-bottom:20px"><a onclick="exitPlayer();return false;" href="#" style="font-size:13px;color:var(--text-2);display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg-3);border-radius:999px;border:1px solid var(--glass-border);transition:all .3s" onmouseover="this.style.background='var(--red)';this.style.color='#fff'" onmouseout="this.style.background='var(--bg-3)';this.style.color='var(--text-2)'"><i class="fas fa-arrow-left"></i> Retour</a></div>
+    <div class="player-grid">
+      <div>
+        <div class="video-wrap">
+          <div class="video-container" id="videoContainer">
+            <div class="video-placeholder" onclick="playVideo()">
+              <div class="play-btn"><i class="fas fa-play" style="margin-left:4px"></i></div>
+              <p>Cliquez pour lancer en plein écran</p>
+              <div class="fullscreen-hint"><i class="fas fa-expand"></i> Mode cinéma disponible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="movie-details">
+      <h2 id="playerTitle">Titre</h2>
+      <div class="meta-row" id="playerMeta"></div>
+      <p class="desc" id="playerDesc">Description</p>
+      <div class="actions">
+        <button class="btn btn-primary btn-lg" onclick="playVideo()"><i class="fas fa-play"></i> LECTURE PLEIN ÉCRAN</button>
+        <a id="downloadBtn" href="#" target="_blank" class="btn btn-gold btn-lg"><i class="fas fa-download"></i> TÉLÉCHARGER</a>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div class="player-cinema" id="cinemaPlayer">
+  <button class="close-cinema" onclick="exitCinema()"><i class="fas fa-times"></i></button>
+  <div class="video-container" id="cinemaVideoContainer"></div>
+</div>
+
+<div class="page" id="page-admin">
+  <section class="admin"><div class="container">
+    <div class="dash-head">
+      <div><h1>ESPACE <span>ADMINISTRATEUR</span></h1><p style="color:var(--text-2);margin-top:6px;font-size:14px">Gérez les films, séries et membres.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="openConfigModal()"><i class="fas fa-cog"></i> Appwrite</button>
+        <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+      </div>
+    </div>
+    <div class="dash-stats" id="adminStats"></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="adminTab('movies',this)"><i class="fas fa-film"></i> Films & Séries</button>
+      <button class="admin-tab" onclick="adminTab('add',this)"><i class="fas fa-plus"></i> Ajouter</button>
+      <button class="admin-tab" onclick="adminTab('users',this)"><i class="fas fa-users"></i> Membres</button>
+      <button class="admin-tab" onclick="adminTab('config',this)"><i class="fas fa-cog"></i> Appwrite Config</button>
+    </div>
+    <div class="admin-panel active" id="panel-movies">
+      <div class="admin-card">
+        <h3><i class="fas fa-film"></i> CATALOGUE</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Titre</th><th>Type</th><th>Année</th><th>Ajouté le</th><th>Vues</th><th>Actions</th></tr></thead>
+            <tbody id="moviesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="admin-panel" id="panel-add">
+      <div class="admin-card">
+        <h3><i class="fas fa-plus"></i> AJOUTER UN FILM / SÉRIE</h3>
+        <div id="addAlert"></div>
+        <form onsubmit="addMovie(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Titre *</label><input type="text" id="addTitle" required placeholder="Ex: Inception"></div>
+            <div class="form-group"><label>Type *</label><select id="addType" required><option value="movie">Film</option><option value="series">Série</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Année *</label><input type="number" id="addYear" required placeholder="2024" min="1900" max="2030"></div>
+            <div class="form-group"><label>Durée / Épisodes</label><input type="text" id="addDuration" placeholder="2h 30min ou 3 saisons"></div>
+          </div>
+          <div class="form-group"><label>Genre *</label><input type="text" id="addGenre" required placeholder="Ex: Action, Sci-Fi, Drame"></div>
+          <div class="form-group"><label>Description *</label><textarea id="addDesc" required rows="3" placeholder="Description du film ou série..."></textarea></div>
+          <div class="form-group"><label>URL de l'affiche (image) *</label><input type="url" id="addPoster" required placeholder="https://..."></div>
+          <div class="form-group"><label>Lien vidéo (YouTube, Google Drive, Mega, Pcloud) *</label><input type="url" id="addVideo" required placeholder="https://..."></div>
+          <div class="form-group"><label>Lien de téléchargement (optionnel)</label><input type="url" id="addDownload" placeholder="https://..."></div>
+          <div class="form-row">
+            <div class="form-group"><label><input type="checkbox" id="addNew" checked style="margin-right:6px"> Nouveau</label></div>
+            <div class="form-group"><label><input type="checkbox" id="addFeatured" style="margin-right:6px"> À la une</label></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-plus"></i> AJOUTER</button>
+        </form>
+      </div>
+    </div>
+    <div class="admin-panel" id="panel-users">
+      <div class="admin-card">
+        <h3><i class="fas fa-users"></i> MEMBRES INSCRITS</h3>
+        <p style="color:var(--text-2);font-size:13px;margin-bottom:16px"><i class="fas fa-info-circle" style="color:var(--red);margin-right:6px"></i>Les membres peuvent se connecter sur plusieurs appareils grâce à Appwrite.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Email</th><th>Inscrit le</th><th>Dernière connexion</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="admin-panel" id="panel-config">
+      <div class="admin-card">
+        <h3><i class="fas fa-cog"></i> CONFIGURATION APPWRITE</h3>
+        <p style="color:var(--text-2);font-size:13px;margin-bottom:20px">Configurez Appwrite pour synchroniser les données sur tous les appareils et permettre la connexion multi-appareils.</p>
+        <div class="config-form">
+          <h4><i class="fas fa-cloud"></i> Connexion Appwrite</h4>
+          <div class="config-note">
+            <strong>📋 Comment obtenir vos clés :</strong><br>
+            1. Créez un compte sur <code>cloud.appwrite.io</code><br>
+            2. Créez un nouveau projet<br>
+            3. Copiez le <code>Project ID</code> et l'<code>Endpoint</code><br>
+            4. Créez une base de données avec 2 collections : <code>users</code> et <code>movies</code><br>
+            5. Activez l'authentification Email/Password
+          </div>
+          <div id="configAlert"></div>
+          <form onsubmit="saveAppwriteConfig(event)">
+            <div class="form-group"><label>Appwrite Endpoint *</label><input type="url" id="cfgEndpoint" placeholder="https://cloud.appwrite.io/v1" required></div>
+            <div class="form-group"><label>Project ID *</label><input type="text" id="cfgProjectId" placeholder="6xxxxxxxxxxxxxxxxxxxxxxx" required style="font-family:'Courier New',monospace"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Database ID *</label><input type="text" id="cfgDatabaseId" placeholder="main_database" required style="font-family:'Courier New',monospace"></div>
+              <div class="form-group"><label>Users Collection ID *</label><input type="text" id="cfgUsersCollection" placeholder="users" required style="font-family:'Courier New',monospace"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Movies Collection ID *</label><input type="text" id="cfgMoviesCollection" placeholder="movies" required style="font-family:'Courier New',monospace"></div>
+              <div class="form-group"><label>Platform Name (optionnel)</label><input type="text" id="cfgPlatform" placeholder="Série & Films for Life"></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> SAUVEGARDER</button>
+              <button type="button" class="btn btn-outline" onclick="testAppwriteConnection()"><i class="fas fa-plug"></i> TESTER CONNEXION</button>
+              <button type="button" class="btn btn-outline" onclick="clearAppwriteConfig()"><i class="fas fa-trash"></i> EFFACER</button>
+            </div>
+          </form>
+        </div>
+        <div class="config-form">
+          <h4><i class="fas fa-database"></i> Structure de la base de données</h4>
+          <div class="config-note">
+            <strong>Collection "users" - Attributs requis :</strong><br>
+            • <code>email</code> (string, 255)<br>
+            • <code>password</code> (string, 255)<br>
+            • <code>status</code> (string, 20) - "active" ou "disabled"<br>
+            • <code>registeredAt</code> (string, 50)<br>
+            • <code>lastLogin</code> (string, 50)<br>
+            • <code>isAdmin</code> (boolean)<br><br>
+            <strong>Collection "movies" - Attributs requis :</strong><br>
+            • <code>title</code> (string, 255)<br>
+            • <code>type</code> (string, 20) - "movie" ou "series"<br>
+            • <code>year</code> (integer)<br>
+            • <code>duration</code> (string, 50)<br>
+            • <code>genre</code> (string, 255)<br>
+            • <code>desc</code> (string, 2000)<br>
+            • <code>poster</code> (string, 500)<br>
+            • <code>video</code> (string, 500)<br>
+            • <code>download</code> (string, 500)<br>
+            • <code>isNew</code> (boolean)<br>
+            • <code>isFeatured</code> (boolean)<br>
+            • <code>views</code> (integer)<br>
+            • <code>addedAt</code> (string, 50)
+          </div>
+        </div>
+        <div class="config-form">
+          <h4><i class="fas fa-shield-alt"></i> Statut actuel</h4>
+          <div id="currentConfigStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-mark">S</div><div class="logo-text"><span>Série & Films</span><small>for Life</small></div></div>
+      <p>Regardez gratuitement les derniers films et séries en streaming HD 4K.</p>
+    </div>
+    <div><h4>Navigation</h4><ul><li><a onclick="go('home');return false;">Accueil</a></li><li><a onclick="scrollToSection('movies');return false;">Films</a></li><li><a onclick="scrollToSection('series');return false;">Séries</a></li></ul></div>
+    <div><h4>Compte</h4><ul><li><a onclick="openModal('login');return false;">Connexion</a></li><li><a onclick="openModal('register');return false;">Inscription</a></li></ul></div>
+    <div><h4>Légal</h4><ul><li><a href="#">Confidentialité</a></li><li><a href="#">Conditions</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Série & Films for Life — Tous droits réservés.</div>
+</div></footer>
+
+<button class="float-wa" onclick="openModal('register')" title="S'inscrire"><i class="fas fa-user-plus"></i></button>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><div><strong id="toastTitle"></strong><span id="toastMsg"></span></div></div>
+
+<script>
+(function(){
+'use strict';
+
+var APPWRITE_CONFIG = {endpoint:'',projectId:'',databaseId:'',usersCollection:'',moviesCollection:'',platform:'Série & Films for Life'};
+try{var savedConfig=localStorage.getItem('sfl_appwrite_config');if(savedConfig)APPWRITE_CONFIG=Object.assign(APPWRITE_CONFIG,JSON.parse(savedConfig))}catch(e){}
+
+var appwriteClient=null,appwriteAccount=null,appwriteDatabases=null,isAppwriteReady=false;
+
+function initAppwrite(){
+  if(!APPWRITE_CONFIG.endpoint||!APPWRITE_CONFIG.projectId){isAppwriteReady=false;updateDbStatus('local');return false}
+  try{
+    if(typeof Appwrite!=='undefined'){
+      appwriteClient=new Appwrite.Client();
+      appwriteClient.setEndpoint(APPWRITE_CONFIG.endpoint).setProject(APPWRITE_CONFIG.projectId).setPlatform(APPWRITE_CONFIG.platform||window.location.hostname);
+      appwriteAccount=new Appwrite.Account(appwriteClient);
+      appwriteDatabases=new Appwrite.Databases(appwriteClient);
+      isAppwriteReady=true;
+      updateDbStatus('appwrite');
+      return true;
+    }
+  }catch(e){console.error('Appwrite init error:',e);isAppwriteReady=false;updateDbStatus('local')}
+  return false;
+}
+
+function updateDbStatus(type){
+  var badge=document.getElementById('dbStatusBadge');
+  var banner=document.getElementById('configBanner');
+  if(badge){
+    if(type==='appwrite'){badge.className='db-status appwrite';badge.innerHTML='<i class="fas fa-cloud"></i> Appwrite Cloud'}
+    else{badge.className='db-status local';badge.innerHTML='<i class="fas fa-hdd"></i> Local'}
+  }
+  if(banner)banner.style.display=type==='appwrite'?'none':'flex';
+}
+
+var DB={
+  async getUsers(){
+    if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
+      try{var r=await appwriteDatabases.listDocuments(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,[Appwrite.Query.limit(100)]);return r.documents.map(function(d){return Object.assign({id:d.$id},d)})}catch(e){console.error('getUsers error:',e)}
+    }
+    return getDB('users')||[];
+  },
+  async saveUser(user){
+    if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
+      try{
+        if(user.$id)await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id,user);
+        else await appwriteDatabases.createDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,Appwrite.ID.unique(),user);
+        return true;
+      }catch(e){console.error('saveUser error:',e)}
+    }
+    var users=getDB('users')||[];
+    var idx=users.findIndex(function(u){return u.id===user.id});
+    if(idx>=0)users[idx]=user;else users.push(user);
+    setDB('users',users);
+    return true;
+  },
+  async updateUserStatus(userId,status){
+    if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
+      try{var users=await this.getUsers();var user=users.find(function(u){return u.id===userId});if(user&&user.$id){await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id,{status:status});return true}}catch(e){console.error('updateUserStatus error:',e)}
+    }
+    var users=getDB('users')||[];
+    for(var i=0;i<users.length;i++){if(users[i].id===userId){users[i].status=status;break}}
+    setDB('users',users);
+    return true;
+  },
+  async deleteUser(userId){
+    if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
+      try{var users=await this.getUsers();var user=users.find(function(u){return u.id===userId});if(user&&user.$id){await appwriteDatabases.deleteDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id);return true}}catch(e){console.error('deleteUser error:',e)}
+    }
+    var users=getDB('users')||[];
+    setDB('users',users.filter(function(u){return u.id!==userId}));
+    return true;
+  },
+  async getMovies(){
+    if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
+      try{var r=await appwriteDatabases.listDocuments(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,[Appwrite.Query.limit(500)]);return r.documents.map(function(d){return Object.assign({id:d.$id},d)})}catch(e){console.error('getMovies error:',e)}
+    }
+    return getDB('movies')||[];
+  },
+  async saveMovie(movie){
+    if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
+      try{
+        if(movie.$id)await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,movie.$id,movie);
+        else await appwriteDatabases.createDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,Appwrite.ID.unique(),movie);
+        return true;
+      }catch(e){console.error('saveMovie error:',e)}
+    }
+    var movies=getDB('movies')||[];
+    var idx=movies.findIndex(function(m){return m.id===movie.id});
+    if(idx>=0)movies[idx]=movie;else movies.push(movie);
+    setDB('movies',movies);
+    return true;
+  },
+  async updateMovieViews(movieId){
+    if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
+      try{var movies=await this.getMovies();var movie=movies.find(function(m){return m.id===movieId});if(movie&&movie.$id){await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,movie.$id,{views:(movie.views||0)+1});return true}}catch(e){console.error('updateMovieViews error:',e)}
+    }
+    var movies=getDB('movies')||[];
+    for(var i=0;i<movies.length;i++){if(movies[i].id===movieId){movies[i].views=(movies[i].views||0)+1;break}}
+    setDB('movies',movies);
+    return true;
+  },
+  async deleteMovie(movieId){
+    if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
+      try{var movies=await this.getMovies();var movie=movies.find(function(m){return m.id===movieId});if(movie&&movie.$id){await appwriteDatabases.deleteDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,movie.$id);return true}}catch(e){console.error('deleteMovie error:',e)}
+    }
+    var movies=getDB('movies')||[];
+    setDB('movies',movies.filter(function(m){return m.id!==movieId}));
+    return true;
+  },
+  async register(email,password){
+    if(isAppwriteReady&&appwriteAccount){
+      try{var account=await appwriteAccount.create(Appwrite.ID.unique(),email,password);await appwriteAccount.createEmailPasswordSession(email,password);return{success:true,userId:account.$id}}catch(e){return{success:false,error:e.message}}
+    }
+    return{success:false,error:'Appwrite non configuré'};
+  },
+  async login(email,password){
+    if(isAppwriteReady&&appwriteAccount){
+      try{await appwriteAccount.createEmailPasswordSession(email,password);var account=await appwriteAccount.get();return{success:true,userId:account.$id,email:account.email}}catch(e){return{success:false,error:e.message}}
+    }
+    return{success:false,error:'Appwrite non configuré'};
+  },
+  async logout(){if(isAppwriteReady&&appwriteAccount){try{await appwriteAccount.deleteSession('current')}catch(e){}}},
+  async getCurrentSession(){
+    if(isAppwriteReady&&appwriteAccount){
+      try{var account=await appwriteAccount.get();return{success:true,userId:account.$id,email:account.email}}catch(e){return{success:false}}
+    }
+    return{success:false};
+  },
+  async getSessions(){
+    if(isAppwriteReady&&appwriteAccount){
+      try{var r=await appwriteAccount.listSessions();return r.sessions||[]}catch(e){return[]}
+    }
+    return[];
+  }
+};
+
+function setDB(key,val){try{localStorage.setItem('sfl_'+key,JSON.stringify(val));return true}catch(e){return false}}
+function getDB(key){try{var v=localStorage.getItem('sfl_'+key);return v?JSON.parse(v):null}catch(e){return null}}
+function fmtDate(d){if(!d)return'—';try{var dt=new Date(d);return dt.toLocaleDateString('fr-FR')+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){return d}}
+function fmtDateShort(d){if(!d)return'—';try{return new Date(d).toLocaleDateString('fr-FR')}catch(e){return d}}
+
+var DEFAULT_MOVIES=[
+  {id:"MOV_001",title:"Inception",type:"movie",year:2010,duration:"2h 28min",genre:"Sci-Fi, Action",desc:"Un voleur qui s'infiltre dans les rêves des autres pour voler leurs secrets se voit confier la tâche inverse : implanter une idée dans l'esprit d'un PDG.",poster:"https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80",video:"https://www.youtube.com/embed/YoHD9XEInc0",download:"",isNew:true,isFeatured:true,views:0,addedAt:"2026-01-15"},
+  {id:"MOV_002",title:"The Dark Knight",type:"movie",year:2008,duration:"2h 32min",genre:"Action, Crime",desc:"Batman doit accepter l'une des plus grandes考验 psychologiques et physiques de sa capacité à combattre l'injustice face au Joker.",poster:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80",video:"https://www.youtube.com/embed/EXeTwQWrcwY",download:"",isNew:false,isFeatured:true,views:0,addedAt:"2026-01-10"},
+  {id:"MOV_003",title:"Breaking Bad",type:"series",year:2008,duration:"5 saisons",genre:"Drame, Crime",desc:"Un professeur de chimie diagnostiqué avec un cancer du poumon se tourne vers la fabrication de méthamphétamine pour assurer l'avenir financier de sa famille.",poster:"https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400&q=80",video:"https://www.youtube.com/embed/HhesaQXLuRY",download:"",isNew:true,isFeatured:true,views:0,addedAt:"2026-01-20"},
+  {id:"MOV_004",title:"Stranger Things",type:"series",year:2016,duration:"4 saisons",genre:"Sci-Fi, Horreur",desc:"Quand un jeune garçon disparaît, une petite ville découvre un mystère impliquant des expériences secrètes, des forces surnaturelles terrifiantes et une étrange petite fille.",poster:"https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=80",video:"https://www.youtube.com/embed/b9EkMc79ZSU",download:"",isNew:true,isFeatured:false,views:0,addedAt:"2026-01-18"}
+];
+var DEFAULT_ADMIN={id:"USR_ADMIN",email:"admin@sfl.com",password:"admin1234",registeredAt:"2026-01-01",status:"active",lastLogin:null,isAdmin:true};
+
+async function initDB(){
+  initAppwrite();
+  if(!isAppwriteReady){
+    if(!getDB('users'))setDB('users',[DEFAULT_ADMIN]);
+    if(!getDB('movies'))setDB('movies',DEFAULT_MOVIES);
+  }else{
+    var users=await DB.getUsers();
+    if(!users||users.length===0)await DB.saveUser(DEFAULT_ADMIN);
+    var movies=await DB.getMovies();
+    if(!movies||movies.length===0)for(var i=0;i<DEFAULT_MOVIES.length;i++)await DB.saveMovie(DEFAULT_MOVIES[i]);
+  }
+}
+
+var SESSION_KEY='sfl_session';
+function getSession(){try{var s=localStorage.getItem(SESSION_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function setSession(user){try{localStorage.setItem(SESSION_KEY,JSON.stringify(user))}catch(e){}}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY)}catch(e){}}
+
+function go(pg){
+  try{
+    var pages=document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+    var t=document.getElementById('page-'+pg);
+    if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+    if(pg==='dashboard')renderDashboard();
+    if(pg==='admin')renderAdmin();
+    if(pg==='home')renderHome();
+  }catch(e){console.error('go error:',e)}
+}
+
+function scrollToSection(id){go('home');setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},200)}
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open')}
+
+async function renderHome(){
+  var movies=await DB.getMovies();
+  var users=await DB.getUsers();
+  document.getElementById('statMovies').textContent=movies.filter(function(m){return m.type==='movie'}).length;
+  document.getElementById('statSeries').textContent=movies.filter(function(m){return m.type==='series'}).length;
+  document.getElementById('statUsers').textContent=users.filter(function(u){return!u.isAdmin}).length;
+  var featured=movies.filter(function(m){return m.isFeatured});
+  var fg=document.getElementById('featuredGrid');
+  if(featured.length>0){
+    var main=featured[0];
+    var h='<div class="featured-main" onclick="openPlayer(\''+main.id+'\')">';
+    h+='<img src="'+main.poster+'" alt="'+main.title+'">';
+    h+='<div class="overlay"><h2>'+main.title+'</h2><p>'+main.desc+'</p><button class="btn btn-primary"><i class="fas fa-play"></i> REGARDER</button></div>';
+    h+='</div>';
+    h+='<div class="featured-side">';
+    for(var i=1;i<Math.min(featured.length,4);i++){
+      var f=featured[i];
+      h+='<div class="featured-item" onclick="openPlayer(\''+f.id+'\')">';
+      h+='<img src="'+f.poster+'" alt="'+f.title+'">';
+      h+='<div class="featured-item-info"><h4>'+f.title+'</h4><p>'+f.year+' • '+f.genre+'</p><div class="rating"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i></div></div>';
+      h+='</div>';
+    }
+    h+='</div>';
+    fg.innerHTML=h;
+  }
+  document.getElementById('newGrid').innerHTML=renderMoviesGrid(movies.filter(function(m){return m.isNew}));
+  document.getElementById('moviesGrid').innerHTML=renderMoviesGrid(movies.filter(function(m){return m.type==='movie'}));
+  document.getElementById('seriesGrid').innerHTML=renderMoviesGrid(movies.filter(function(m){return m.type==='series'}));
+}
+
+function renderMoviesGrid(movies){
+  if(!movies||movies.length===0)return'<div class="empty-state"><i class="fas fa-film"></i><p>Aucun film disponible pour le moment.</p></div>';
+  var h='';
+  for(var i=0;i<movies.length;i++){
+    var m=movies[i];
+    var badge='';
+    if(m.isNew)badge='<div class="movie-badge new">NOUVEAU</div>';
+    else if(m.type==='series')badge='<div class="movie-badge series">SÉRIE</div>';
+    h+='<div class="movie-card" onclick="openPlayer(\''+m.id+'\')">';
+    h+='<div class="movie-poster"><img src="'+m.poster+'" alt="'+m.title+'" loading="lazy">'+badge+'<div class="movie-badge hd">HD</div>';
+    h+='<div class="movie-overlay"><div class="play-btn"><i class="fas fa-play" style="margin-left:3px"></i></div><div class="movie-title">'+m.title+'</div><div class="movie-meta">'+m.year+' • '+m.genre+'</div></div>';
+    h+='</div>';
+    h+='<div class="movie-info"><h3>'+m.title+'</h3><div class="meta"><span><i class="fas fa-calendar"></i> '+m.year+'</span><span><i class="fas fa-eye"></i> '+(m.views||0)+'</span></div></div>';
+    h+='</div>';
+  }
+  return h;
+}
+
+async function renderDashboard(){
+  var session=getSession();
+  if(!session){go('home');return}
+  var users=await DB.getUsers();
+  var u=null;
+  for(var i=0;i<users.length;i++){if(users[i].id===session.userId){u=users[i];break}}
+  if(!u){clearSession();go('home');return}
+  var banner=document.getElementById('dashStatusBanner');
+  if(u.status==='disabled')banner.innerHTML='<div class="alert alert-warn" style="margin-bottom:20px"><i class="fas fa-exclamation-triangle"></i><div><strong>Compte en attente d\'approbation</strong><div style="font-size:13px;margin-top:4px">Votre compte a été désactivé. Contactez l\'administration.</div></div></div>';
+  else banner.innerHTML='';
+  document.getElementById('dashName').textContent=u.email.split('@')[0].toUpperCase();
+  document.getElementById('dashEmail').textContent=u.email;
+  document.getElementById('dashSince').textContent=fmtDateShort(u.registeredAt);
+  document.getElementById('dashLastLogin').textContent=fmtDate(u.lastLogin);
+  if(isAppwriteReady){var sessions=await DB.getSessions();document.getElementById('dashDevices').textContent=sessions.length+' appareil(s)'}
+  else document.getElementById('dashDevices').textContent='1 (Local)';
+  var movies=await DB.getMovies();
+  document.getElementById('dashStats').innerHTML='<div class="dash-stat"><i class="fas fa-film"></i><strong>'+movies.length+'</strong><span>Films & Séries</span></div><div class="dash-stat"><i class="fas fa-play-circle"></i><strong>'+movies.filter(function(m){return m.type==='movie'}).length+'</strong><span>Films</span></div><div class="dash-stat"><i class="fas fa-tv"></i><strong>'+movies.filter(function(m){return m.type==='series'}).length+'</strong><span>Séries</span></div><div class="dash-stat"><i class="fas fa-star"></i><strong>4K</strong><span>Qualité</span></div>';
+  document.getElementById('dashMovies').innerHTML=renderMoviesGrid(movies);
+}
+
+var currentMovie=null;
+
+async function openPlayer(movieId){
+  var session=getSession();
+  if(!session){openModal('login');toast('Connexion requise','Connectez-vous pour regarder.');return}
+  var users=await DB.getUsers();
+  var u=null;
+  for(var i=0;i<users.length;i++){if(users[i].id===session.userId){u=users[i];break}}
+  if(!u||u.status==='disabled'){toast('Accès refusé','Votre compte n\'est pas actif.');return}
+  var movies=await DB.getMovies();
+  var m=null;
+  for(var i=0;i<movies.length;i++){if(movies[i].id===movieId){m=movies[i];break}}
+  if(!m)return;
+  await DB.updateMovieViews(movieId);
+  m.views=(m.views||0)+1;
+  currentMovie=m;
+  go('player');
+  renderPlayer();
+}
+
+function getVideoEmbedUrl(url){
+  if(!url)return url;
+  if(url.indexOf('youtube.com/watch')!==-1){var vid=url.split('v=')[1];if(vid)vid=vid.split('&')[0];return'https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0'}
+  if(url.indexOf('youtu.be/')!==-1){var vid=url.split('youtu.be/')[1];if(vid)vid=vid.split('?')[0];return'https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0'}
+  if(url.indexOf('youtube.com/embed')!==-1)return url+'?autoplay=1&rel=0';
+  if(url.indexOf('drive.google.com')!==-1){var match=url.match(/\/d\/([a-zA-Z0-9_-]+)/);if(match)return'https://drive.google.com/file/d/'+match[1]+'/preview';return url}
+  if(url.indexOf('mega.nz')!==-1||url.indexOf('mega.co.nz')!==-1){var match=url.match(/#!([a-zA-Z0-9_-]+)/);if(match)return'https://mega.nz/embed#!'+match[1];return url}
+  if(url.indexOf('pcloud.com')!==-1||url.indexOf('pcli.net')!==-1)return url;
+  return url;
+}
+
+function renderPlayer(){
+  if(!currentMovie)return;
+  document.getElementById('playerTitle').textContent=currentMovie.title;
+  document.getElementById('playerMeta').innerHTML='<span><i class="fas fa-calendar"></i> '+currentMovie.year+'</span><span><i class="fas fa-clock"></i> '+currentMovie.duration+'</span><span><i class="fas fa-film"></i> '+currentMovie.genre+'</span><span><i class="fas fa-eye"></i> '+currentMovie.views+' vues</span><span><i class="fas fa-star" style="color:var(--gold)"></i> HD 4K</span>';
+  document.getElementById('playerDesc').textContent=currentMovie.desc;
+  var dlBtn=document.getElementById('downloadBtn');
+  if(currentMovie.download){dlBtn.href=currentMovie.download;dlBtn.style.display='inline-flex'}
+  else dlBtn.style.display='none';
+  var ct=document.getElementById('videoContainer');
+  ct.innerHTML='<div class="video-placeholder" onclick="playVideo()"><div class="play-btn"><i class="fas fa-play" style="margin-left:4px"></i></div><p>Cliquez pour lancer en plein écran</p><div class="fullscreen-hint"><i class="fas fa-expand"></i> Mode cinéma disponible</div></div>';
+}
+
+function playVideo(){
+  if(!currentMovie)return;
+  var embedUrl=getVideoEmbedUrl(currentMovie.video);
+  var cinema=document.getElementById('cinemaPlayer');
+  var container=document.getElementById('cinemaVideoContainer');
+  container.innerHTML='<iframe src="'+embedUrl+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>';
+  cinema.classList.add('active');
+  document.body.style.overflow='hidden';
+  if(cinema.requestFullscreen)cinema.requestFullscreen();
+  else if(cinema.webkitRequestFullscreen)cinema.webkitRequestFullscreen();
+  else if(cinema.msRequestFullscreen)cinema.msRequestFullscreen();
+  toast('Lecture en cours',currentMovie.title);
+}
+
+function exitCinema(){
+  var cinema=document.getElementById('cinemaPlayer');
+  cinema.classList.remove('active');
+  document.body.style.overflow='';
+  document.getElementById('cinemaVideoContainer').innerHTML='';
+  if(document.exitFullscreen)document.exitFullscreen().catch(function(){});
+  else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+}
+
+function exitPlayer(){exitCinema();go('dashboard')}
+
+document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement){
+    var cinema=document.getElementById('cinemaPlayer');
+    if(cinema.classList.contains('active')){cinema.classList.remove('active');document.body.style.overflow='';document.getElementById('cinemaVideoContainer').innerHTML=''}
+  }
+});
+
+function adminTab(n,b){
+  var tabs=document.querySelectorAll('.admin-tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+  b.classList.add('active');
+  var panels=document.querySelectorAll('.admin-panel');
+  for(var i=0;i<panels.length;i++)panels[i].classList.remove('active');
+  document.getElementById('panel-'+n).classList.add('active');
+  if(n==='movies')renderMoviesTable();
+  if(n==='users')renderUsersTable();
+  if(n==='config')renderConfigStatus();
+}
+
+async function renderAdmin(){
+  var session=getSession();
+  if(!session){go('home');return}
+  var users=await DB.getUsers();
+  var admin=null;
+  for(var i=0;i<users.length;i++){if(users[i].id===session.userId&&users[i].isAdmin){admin=users[i];break}}
+  if(!admin){go('home');return}
+  var movies=await DB.getMovies();
+  var activeUsers=users.filter(function(u){return!u.isAdmin&&u.status==='active'}).length;
+  var disabledUsers=users.filter(function(u){return!u.isAdmin&&u.status==='disabled'}).length;
+  var totalViews=movies.reduce(function(sum,m){return sum+(m.views||0)},0);
+  document.getElementById('adminStats').innerHTML='<div class="dash-stat"><i class="fas fa-users"></i><strong>'+(users.length-1)+'</strong><span>Total membres</span></div><div class="dash-stat"><i class="fas fa-user-check" style="color:#00C853"></i><strong>'+activeUsers+'</strong><span>Actifs</span></div><div class="dash-stat"><i class="fas fa-user-clock" style="color:#FF9800"></i><strong>'+disabledUsers+'</strong><span>En attente</span></div><div class="dash-stat"><i class="fas fa-eye"></i><strong>'+totalViews+'</strong><span>Vues totales</span></div>';
+  renderMoviesTable();
+  renderUsersTable();
+  renderConfigStatus();
+}
+
+function renderMoviesTable(){
+  DB.getMovies().then(function(movies){
+    var tbody=document.getElementById('moviesTableBody');
+    if(!tbody)return;
+    var h='';
+    if(!movies||movies.length===0){h='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-film"></i><p>Aucun film ajouté.</p></div></td></tr>'}
+    else{
+      for(var i=0;i<movies.length;i++){
+        var m=movies[i];
+        h+='<tr>';
+        h+='<td><strong>'+m.title+'</strong><br><span style="font-size:10px;color:var(--text-3)">'+m.genre+'</span></td>';
+        h+='<td><span class="badge '+(m.type==='movie'?'badge-active':'badge-disabled')+'">'+(m.type==='movie'?'Film':'Série')+'</span></td>';
+        h+='<td>'+m.year+'</td>';
+        h+='<td style="font-size:10px">'+fmtDateShort(m.addedAt)+'</td>';
+        h+='<td>'+(m.views||0)+'</td>';
+        h+='<td><div class="table-actions">';
+        h+='<button class="icon-btn" onclick="editMovie(\''+m.id+'\')" title="Modifier"><i class="fas fa-edit"></i></button>';
+        h+='<button class="icon-btn danger" onclick="deleteMovie(\''+m.id+'\')" title="Supprimer"><i class="fas fa-trash"></i></button>';
+        h+='</div></td>';
+        h+='</tr>';
+      }
+    }
+    tbody.innerHTML=h;
+  });
+}
+
+function renderUsersTable(){
+  DB.getUsers().then(function(users){
+    var tbody=document.getElementById('usersTableBody');
+    if(!tbody)return;
+    var h='';
+    var hasUsers=false;
+    for(var i=0;i<users.length;i++){
+      if(users[i].isAdmin)continue;
+      hasUsers=true;
+      var u=users[i];
+      h+='<tr>';
+      h+='<td><strong>'+u.email+'</strong></td>';
+      h+='<td style="font-size:10px">'+fmtDateShort(u.registeredAt)+'</td>';
+      h+='<td style="font-size:10px">'+fmtDate(u.lastLogin)+'</td>';
+      h+='<td><span class="badge '+(u.status==='active'?'badge-active':'badge-disabled')+'">'+(u.status==='active'?'Actif':'Désactivé')+'</span></td>';
+      h+='<td><div class="table-actions">';
+      if(u.status==='active')h+='<button class="icon-btn danger" onclick="toggleUserStatus(\''+u.id+'\',\'disabled\')" title="Désactiver"><i class="fas fa-ban"></i></button>';
+      else h+='<button class="icon-btn success" onclick="toggleUserStatus(\''+u.id+'\',\'active\')" title="Approuver"><i class="fas fa-check"></i></button>';
+      h+='<button class="icon-btn danger" onclick="deleteUser(\''+u.id+'\')" title="Supprimer"><i class="fas fa-trash"></i></button>';
+      h+='</div></td>';
+      h+='</tr>';
+    }
+    if(!hasUsers)h='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-users"></i><p>Aucun membre inscrit.</p></div></td></tr>';
+    tbody.innerHTML=h;
+  });
+}
+
+function renderConfigStatus(){
+  var div=document.getElementById('currentConfigStatus');
+  if(!div)return;
+  var h='<div style="padding:16px;background:var(--bg-4);border-radius:10px;margin-bottom:12px;border:1px solid var(--glass-border)">';
+  h+='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-3)">Statut:</span><strong style="color:'+(isAppwriteReady?'#00C853':'#FF9800')+'">'+(isAppwriteReady?'✓ Connecté à Appwrite':'⚠ Mode Local (localStorage)')+'</strong></div>';
+  h+='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-3)">Endpoint:</span><strong style="color:var(--text);font-family:monospace;font-size:11px">'+(APPWRITE_CONFIG.endpoint||'—')+'</strong></div>';
+  h+='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-3)">Project ID:</span><strong style="color:var(--text);font-family:monospace;font-size:11px">'+(APPWRITE_CONFIG.projectId||'—')+'</strong></div>';
+  h+='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-3)">Database:</span><strong style="color:var(--text);font-family:monospace;font-size:11px">'+(APPWRITE_CONFIG.databaseId||'—')+'</strong></div>';
+  h+='<div style="display:flex;justify-content:space-between"><span style="color:var(--text-3)">Multi-appareils:</span><strong style="color:'+(isAppwriteReady?'#00C853':'#FF9800')+'">'+(isAppwriteReady?'✓ Activé':'✗ Désactivé')+'</strong></div>';
+  h+='</div>';
+  if(!isAppwriteReady)h+='<div class="alert alert-info"><i class="fas fa-info-circle"></i><div><strong>Mode Local activé</strong><div style="font-size:12px;margin-top:4px">Les données sont stockées uniquement sur cet appareil. Configurez Appwrite pour synchroniser sur tous les appareils.</div></div></div>';
+  else h+='<div class="alert alert-ok"><i class="fas fa-check-circle"></i><div><strong>Appwrite connecté</strong><div style="font-size:12px;margin-top:4px">Les utilisateurs peuvent se connecter sur plusieurs appareils. Les données sont synchronisées dans le cloud.</div></div></div>';
+  div.innerHTML=h;
+}
+
+function generateMovieId(){return'MOV_'+Date.now()}
+
+async function addMovie(e){
+  if(e)e.preventDefault();
+  var aB=document.getElementById('addAlert');
+  var title=document.getElementById('addTitle').value.trim();
+  var type=document.getElementById('addType').value;
+  var year=parseInt(document.getElementById('addYear').value);
+  var duration=document.getElementById('addDuration').value.trim();
+  var genre=document.getElementById('addGenre').value.trim();
+  var desc=document.getElementById('addDesc').value.trim();
+  var poster=document.getElementById('addPoster').value.trim();
+  var video=document.getElementById('addVideo').value.trim();
+  var download=document.getElementById('addDownload').value.trim();
+  var isNew=document.getElementById('addNew').checked;
+  var isFeatured=document.getElementById('addFeatured').checked;
+  if(!title||!year||!genre||!desc||!poster||!video){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Tous les champs obligatoires doivent être remplis.</div>';return}
+  var newMovie={id:generateMovieId(),title:title,type:type,year:year,duration:duration,genre:genre,desc:desc,poster:poster,video:video,download:download,isNew:isNew,isFeatured:isFeatured,views:0,addedAt:new Date().toISOString().split('T')[0]};
+  await DB.saveMovie(newMovie);
+  if(aB)aB.innerHTML='<div class="alert alert-ok"><i class="fas fa-check-circle"></i> Film/Série ajouté avec succès !</div>';
+  document.getElementById('addTitle').value='';
+  document.getElementById('addType').value='movie';
+  document.getElementById('addYear').value='';
+  document.getElementById('addDuration').value='';
+  document.getElementById('addGenre').value='';
+  document.getElementById('addDesc').value='';
+  document.getElementById('addPoster').value='';
+  document.getElementById('addVideo').value='';
+  document.getElementById('addDownload').value='';
+  document.getElementById('addNew').checked=true;
+  document.getElementById('addFeatured').checked=false;
+  toast('Film ajouté !',title+' est maintenant disponible.');
+  setTimeout(function(){adminTab('movies',document.querySelector('.admin-tab'))},1500);
+}
+
+async function editMovie(id){
+  var movies=await DB.getMovies();
+  var m=null;
+  for(var i=0;i<movies.length;i++){if(movies[i].id===id){m=movies[i];break}}
+  if(!m)return;
+  var h='<button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>';
+  h+='<h2>MODIFIER</h2>';
+  h+='<p class="sub">'+m.title+'</p>';
+  h+='<div id="editAlert"></div>';
+  h+='<form onsubmit="saveMovie(event,\''+m.id+'\')">';
+  h+='<div class="form-row"><div class="form-group"><label>Titre *</label><input type="text" id="editTitle" value="'+m.title+'" required></div>';
+  h+='<div class="form-group"><label>Type *</label><select id="editType" required><option value="movie'+(m.type==='movie'?' selected':'')+'">Film</option><option value="series'+(m.type==='series'?' selected':'')+'">Série</option></select></div></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Année *</label><input type="number" id="editYear" value="'+m.year+'" required></div>';
+  h+='<div class="form-group"><label>Durée</label><input type="text" id="editDuration" value="'+(m.duration||'')+'"></div></div>';
+  h+='<div class="form-group"><label>Genre *</label><input type="text" id="editGenre" value="'+m.genre+'" required></div>';
+  h+='<div class="form-group"><label>Description *</label><textarea id="editDesc" required rows="3">'+m.desc+'</textarea></div>';
+  h+='<div class="form-group"><label>URL Affiche *</label><input type="url" id="editPoster" value="'+m.poster+'" required></div>';
+  h+='<div class="form-group"><label>Lien vidéo *</label><input type="url" id="editVideo" value="'+m.video+'" required></div>';
+  h+='<div class="form-group"><label>Lien téléchargement</label><input type="url" id="editDownload" value="'+(m.download||'')+'"></div>';
+  h+='<div class="form-row"><div class="form-group"><label><input type="checkbox" id="editNew'+(m.isNew?' checked':'')+'" style="margin-right:6px"> Nouveau</label></div>';
+  h+='<div class="form-group"><label><input type="checkbox" id="editFeatured'+(m.isFeatured?' checked':'')+'" style="margin-right:6px"> À la une</label></div></div>';
+  h+='<button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save"></i> ENREGISTRER</button>';
+  h+='</form>';
+  var ov=document.getElementById('modalOverlay');
+  var ct=document.getElementById('modalContent');
+  ct.innerHTML=h;
+  ov.classList.add('open');
+}
+
+async function saveMovie(e,id){
+  if(e)e.preventDefault();
+  var aB=document.getElementById('editAlert');
+  var movies=await DB.getMovies();
+  for(var i=0;i<movies.length;i++){
+    if(movies[i].id===id){
+      movies[i].title=document.getElementById('editTitle').value.trim();
+      movies[i].type=document.getElementById('editType').value;
+      movies[i].year=parseInt(document.getElementById('editYear').value);
+      movies[i].duration=document.getElementById('editDuration').value.trim();
+      movies[i].genre=document.getElementById('editGenre').value.trim();
+      movies[i].desc=document.getElementById('editDesc').value.trim();
+      movies[i].poster=document.getElementById('editPoster').value.trim();
+      movies[i].video=document.getElementById('editVideo').value.trim();
+      movies[i].download=document.getElementById('editDownload').value.trim();
+      movies[i].isNew=document.getElementById('editNew').checked;
+      movies[i].isFeatured=document.getElementById('editFeatured').checked;
+      await DB.saveMovie(movies[i]);
+      break;
+    }
+  }
+  if(aB)aB.innerHTML='<div class="alert alert-ok"><i class="fas fa-check-circle"></i> Modifications enregistrées.</div>';
+  toast('Film modifié','Les changements ont été sauvegardés.');
+  setTimeout(function(){closeModal();renderMoviesTable()},1500);
+}
+
+async function deleteMovie(id){
+  if(!confirm('Supprimer définitivement ce film/série ?'))return;
+  await DB.deleteMovie(id);
+  toast('Film supprimé','Le film a été retiré du catalogue.');
+  renderMoviesTable();
+  renderAdmin();
+}
+
+async function toggleUserStatus(id,newStatus){
+  var label=newStatus==='active'?'approuver':'désactiver';
+  if(!confirm('Voulez-vous '+label+' ce membre ?'))return;
+  await DB.updateUserStatus(id,newStatus);
+  toast('Statut modifié','Le membre a été '+label+'.');
+  renderUsersTable();
+  renderAdmin();
+}
+
+async function deleteUser(id){
+  if(!confirm('Supprimer définitivement ce membre ?'))return;
+  await DB.deleteUser(id);
+  toast('Membre supprimé','Le membre a été retiré.');
+  renderUsersTable();
+  renderAdmin();
+}
+
+function saveAppwriteConfig(e){
+  if(e)e.preventDefault();
+  var aB=document.getElementById('configAlert');
+  APPWRITE_CONFIG.endpoint=document.getElementById('cfgEndpoint').value.trim();
+  APPWRITE_CONFIG.projectId=document.getElementById('cfgProjectId').value.trim();
+  APPWRITE_CONFIG.databaseId=document.getElementById('cfgDatabaseId').value.trim();
+  APPWRITE_CONFIG.usersCollection=document.getElementById('cfgUsersCollection').value.trim();
+  APPWRITE_CONFIG.moviesCollection=document.getElementById('cfgMoviesCollection').value.trim();
+  APPWRITE_CONFIG.platform=document.getElementById('cfgPlatform').value.trim()||'Série & Films for Life';
+  localStorage.setItem('sfl_appwrite_config',JSON.stringify(APPWRITE_CONFIG));
+  initAppwrite();
+  renderConfigStatus();
+  if(aB)aB.innerHTML='<div class="alert alert-ok"><i class="fas fa-check-circle"></i> Configuration Appwrite sauvegardée !</div>';
+  toast('Appwrite configuré','Redémarrez pour appliquer les changements.');
+}
+
+async function testAppwriteConnection(){
+  var aB=document.getElementById('configAlert');
+  if(!aB)return;
+  aB.innerHTML='<div class="alert alert-info"><i class="fas fa-spinner fa-spin"></i> Test de connexion en cours...</div>';
+  if(!APPWRITE_CONFIG.endpoint||!APPWRITE_CONFIG.projectId){aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Endpoint et Project ID requis.</div>';return}
+  try{
+    initAppwrite();
+    if(isAppwriteReady){
+      var account=await appwriteAccount.get();
+      aB.innerHTML='<div class="alert alert-ok"><i class="fas fa-check-circle"></i> ✓ Connexion réussie ! Utilisateur: '+(account.email||'non connecté')+'</div>';
+      toast('Connexion réussie','Appwrite est bien configuré.');
+    }else{aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Échec de la connexion. Vérifiez vos clés.</div>'}
+  }catch(e){aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Erreur: '+e.message+'</div>'}
+}
+
+function clearAppwriteConfig(){
+  if(!confirm('Effacer la configuration Appwrite ? Le système reviendra en mode local.'))return;
+  localStorage.removeItem('sfl_appwrite_config');
+  APPWRITE_CONFIG={endpoint:'',projectId:'',databaseId:'',usersCollection:'',moviesCollection:'',platform:'Série & Films for Life'};
+  initAppwrite();
+  renderConfigStatus();
+  toast('Configuration effacée','Mode local activé.');
+}
+
+function openConfigModal(){
+  document.getElementById('cfgEndpoint').value=APPWRITE_CONFIG.endpoint||'';
+  document.getElementById('cfgProjectId').value=APPWRITE_CONFIG.projectId||'';
+  document.getElementById('cfgDatabaseId').value=APPWRITE_CONFIG.databaseId||'';
+  document.getElementById('cfgUsersCollection').value=APPWRITE_CONFIG.usersCollection||'';
+  document.getElementById('cfgMoviesCollection').value=APPWRITE_CONFIG.moviesCollection||'';
+  document.getElementById('cfgPlatform').value=APPWRITE_CONFIG.platform||'';
+  adminTab('config',document.querySelectorAll('.admin-tab')[3]||document.querySelector('.admin-tab'));
+  go('admin');
+}
+
+async function doLogin(e){
+  if(e)e.preventDefault();
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  var password=document.getElementById('loginPassword').value;
+  var aB=document.getElementById('loginAlert');
+  if(!email||!password){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Email et mot de passe requis.</div>';return}
+  if(isAppwriteReady){
+    var result=await DB.login(email,password);
+    if(result.success){
+      var users=await DB.getUsers();
+      var u=null;
+      for(var i=0;i<users.length;i++){if(users[i].email&&users[i].email.toLowerCase()===email){u=users[i];break}}
+      if(!u){u={id:result.userId,email:email,password:password,registeredAt:new Date().toISOString().split('T')[0],status:'active',lastLogin:new Date().toISOString(),isAdmin:false};await DB.saveUser(u)}
+      else{u.lastLogin=new Date().toISOString();await DB.saveUser(u)}
+      if(u.status==='disabled'){if(aB)aB.innerHTML='<div class="alert alert-warn"><i class="fas fa-exclamation-triangle"></i> Votre compte est désactivé.</div>';return}
+      setSession({userId:u.id});
+      closeModal();
+      toast('Bienvenue !','Connexion réussie sur cet appareil.');
+      setTimeout(function(){if(u.isAdmin)go('admin');else go('dashboard')},500);
+      return;
+    }else{if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> '+result.error+'</div>';return}
+  }
+  var users=getDB('users')||[];
+  var u=null;
+  for(var i=0;i<users.length;i++){if(users[i].email&&users[i].email.toLowerCase()===email&&users[i].password===password){u=users[i];break}}
+  if(!u){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Email ou mot de passe incorrect.</div>';return}
+  if(u.status==='disabled'){if(aB)aB.innerHTML='<div class="alert alert-warn"><i class="fas fa-exclamation-triangle"></i> Votre compte est désactivé.</div>';return}
+  u.lastLogin=new Date().toISOString();
+  for(var i=0;i<users.length;i++){if(users[i].id===u.id){users[i]=u;break}}
+  setDB('users',users);
+  setSession({userId:u.id});
+  closeModal();
+  toast('Bienvenue !','Connexion réussie');
+  setTimeout(function(){if(u.isAdmin)go('admin');else go('dashboard')},500);
+}
+
+async function doRegister(e){
+  if(e)e.preventDefault();
+  var email=document.getElementById('regEmail').value.trim().toLowerCase();
+  var password=document.getElementById('regPassword').value;
+  var aB=document.getElementById('regAlert');
+  if(!email||!password){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Email et mot de passe requis.</div>';return}
+  if(!email.endsWith('@gmail.com')){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Veuillez utiliser une adresse Gmail.</div>';return}
+  var users=await DB.getUsers();
+  for(var i=0;i<users.length;i++){if(users[i].email&&users[i].email.toLowerCase()===email){if(aB)aB.innerHTML='<div class="alert alert-err"><i class="fas fa-exclamation-circle"></i> Cet email est déjà utilisé.</div>';return}}
+  var newMember={id:"USR_"+Date.now(),email:email,password:password,registeredAt:new Date().toISOString().split('T')[0],status:'active',lastLogin:null,isAdmin:false};
+  if(isAppwriteReady){var result=await DB.register(email,password);if(result.success)newMember.id=result.userId}
+  await DB.saveUser(newMember);
+  setSession({userId:newMember.id});
+  if(aB)aB.innerHTML='<div class="alert alert-ok"><i class="fas fa-check-circle"></i> Inscription réussie ! Bienvenue.</div>';
+  setTimeout(function(){closeModal();toast('Bienvenue !','Inscription réussie.');go('dashboard')},1500);
+}
+
+async function logout(){await DB.logout();clearSession();go('home');toast('Déconnexion','À bientôt !')}
+
+function openModal(tp){
+  var ov=document.getElementById('modalOverlay');
+  var ct=document.getElementById('modalContent');
+  var h='';
+  if(tp==='register'){
+    h='<button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>';
+    h+='<h2>INSCRIPTION</h2>';
+    h+='<p class="sub">Créez votre compte gratuitement. Connectez-vous sur tous vos appareils.</p>';
+    if(isAppwriteReady)h+='<div class="alert alert-info" style="margin-bottom:16px"><i class="fas fa-cloud"></i><div>Synchronisation cloud activée - Vos données sont sauvegardées sur tous vos appareils</div></div>';
+    h+='<div id="regAlert"></div>';
+    h+='<form onsubmit="doRegister(event)">';
+    h+='<div class="form-group"><label>Email Gmail *</label><input type="email" id="regEmail" required placeholder="votre@gmail.com"></div>';
+    h+='<div class="form-group"><label>Mot de passe *</label><input type="password" id="regPassword" required minlength="6" placeholder="Min. 6 caractères"></div>';
+    h+='<button type="submit" class="btn btn-primary btn-lg">S\'INSCRIRE</button>';
+    h+='</form>';
+    h+='<div class="modal-switch">Déjà inscrit ? <a onclick="openModal(\'login\')">Se connecter</a></div>';
+  }else if(tp==='login'){
+    h='<button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>';
+    h+='<h2>CONNEXION</h2>';
+    h+='<p class="sub">Accédez à votre espace sur n\'importe quel appareil.</p>';
+    if(isAppwriteReady)h+='<div class="alert alert-info" style="margin-bottom:16px"><i class="fas fa-cloud"></i><div>Connexion cloud - Vos données sont synchronisées</div></div>';
+    h+='<div id="loginAlert"></div>';
+    h+='<form onsubmit="doLogin(event)">';
+    h+='<div class="form-group"><label>Email *</label><input type="email" id="loginEmail" required placeholder="votre@gmail.com"></div>';
+    h+='<div class="form-group"><label>Mot de passe *</label><input type="password" id="loginPassword" required></div>';
+    h+='<button type="submit" class="btn btn-primary btn-lg">SE CONNECTER</button>';
+    h+='</form>';
+    h+='<div class="modal-switch">Pas de compte ? <a onclick="openModal(\'register\')">S\'inscrire</a></div>';
+  }
+  ct.innerHTML=h;
+  ov.classList.add('open');
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+
+function toast(t,m){
+  document.getElementById('toastTitle').textContent=t;
+  document.getElementById('toastMsg').textContent=m;
+  var x=document.getElementById('toast');
+  x.classList.add('show');
+  setTimeout(function(){x.classList.remove('show')},3500);
+}
+
+window.go=go;
+window.scrollToSection=scrollToSection;
+window.toggleMobile=toggleMobile;
+window.openModal=openModal;
+window.closeModal=closeModal;
+window.doLogin=doLogin;
+window.doRegister=doRegister;
+window.logout=logout;
+window.adminTab=adminTab;
+window.addMovie=addMovie;
+window.editMovie=editMovie;
+window.saveMovie=saveMovie;
+window.deleteMovie=deleteMovie;
+window.toggleUserStatus=toggleUserStatus;
+window.deleteUser=deleteUser;
+window.openPlayer=openPlayer;
+window.playVideo=playVideo;
+window.exitPlayer=exitPlayer;
+window.exitCinema=exitCinema;
+window.openConfigModal=openConfigModal;
+window.saveAppwriteConfig=saveAppwriteConfig;
+window.testAppwriteConnection=testAppwriteConnection;
+window.clearAppwriteConfig=clearAppwriteConfig;
+
+window.addEventListener('scroll',function(){
+  var header=document.getElementById('mainHeader');
+  if(window.scrollY>50)header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  initAppwrite();
+  initDB().then(function(){
+    renderHome();
+    var session=getSession();
+    if(session){
+      DB.getUsers().then(function(users){
+        var u=null;
+        for(var i=0;i<users.length;i++){if(users[i].id===session.userId){u=users[i];break}}
+        if(u){if(u.isAdmin)go('admin');else go('dashboard')}
+      });
+    }
+  });
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeModal();if(document.getElementById('cinemaPlayer').classList.contains('active'))exitCinema()}
+});
+
+})();
+</script>
+</body>
+</html>
