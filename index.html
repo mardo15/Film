@@ -56,8 +56,6 @@ section{padding:60px 0;position:relative}
 .btn-gold:hover{transform:translateY(-2px)}
 .btn-lg{padding:14px 28px;font-size:14px}
 .btn-sm{padding:8px 16px;font-size:11px}
-.btn-mega{background:linear-gradient(135deg,#0070F3 0%,#0050B3 100%);color:#fff;box-shadow:0 6px 20px rgba(0,112,243,.3)}
-.btn-mega:hover{transform:translateY(-2px)}
 .header-actions{display:flex;gap:10px;align-items:center}
 .burger{display:none;width:38px;height:38px;border-radius:10px;background:var(--bg-3);align-items:center;justify-content:center;color:var(--text)}
 @media(max-width:900px){.nav-links{display:none}}
@@ -314,13 +312,25 @@ section{padding:60px 0;position:relative}
 .config-note{font-size:11px;color:var(--text-2);margin-bottom:14px;padding:12px;background:rgba(33,150,243,.05);border-left:3px solid #2196F3;border-radius:6px;line-height:1.8}
 .config-note code{background:var(--bg);padding:2px 6px;border-radius:3px;font-family:'Courier New',monospace;font-size:10px;color:var(--gold)}
 
-.episode-form-row{background:var(--bg-4);border:1px solid var(--glass-border);border-radius:10px;padding:14px;margin-bottom:10px;position:relative}
+.episode-form-row{background:var(--bg-4);border:1px solid var(--glass-border);border-radius:10px;padding:14px;margin-bottom:10px;position:relative;transition:all .3s}
+.episode-form-row:hover{border-color:var(--red)}
 .episode-form-row .remove-episode{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:12px;transition:all .3s}
 .episode-form-row .remove-episode:hover{background:#DC2626;transform:scale(1.1)}
 .episode-form-row label{font-size:10px !important;margin-bottom:4px !important}
 .episode-form-row input{padding:10px 12px !important;font-size:12px !important}
 .add-episode-btn{width:100%;padding:12px;border-radius:10px;background:var(--bg-4);border:2px dashed var(--glass-border);color:var(--text-2);font-weight:700;font-size:13px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
 .add-episode-btn:hover{border-color:var(--red);color:var(--red);background:rgba(229,9,20,.05)}
+.add-episode-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.image-preview{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--glass-border);aspect-ratio:2/3;max-height:200px;background:var(--bg-4);display:none}
+.image-preview.active{display:block}
+.image-preview img{width:100%;height:100%;object-fit:cover}
+.image-preview .loading{text-align:center;padding:40px;color:var(--text-3)}
+.image-preview .loading i{font-size:24px;animation:spin 1s linear infinite}
+
+.sync-status{position:fixed;bottom:20px;left:20px;z-index:90;background:var(--bg-3);border:1px solid var(--glass-border);border-radius:999px;padding:8px 16px;font-size:11px;color:var(--text-2);display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.sync-status i{color:var(--gold)}
+.sync-status.syncing i{color:var(--red);animation:pulse 1s infinite}
 
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -525,16 +535,24 @@ section{padding:60px 0;position:relative}
           </div>
           <div class="form-group"><label>Genre *</label><input type="text" id="addGenre" required placeholder="Ex: Action, Sci-Fi, Drame"></div>
           <div class="form-group"><label>Description *</label><textarea id="addDesc" required rows="3" placeholder="Description du film ou série..."></textarea></div>
-          <div class="form-group"><label>URL de l'affiche (image) *</label><input type="url" id="addPoster" required placeholder="https://... (Mega, Unsplash, etc.)"></div>
+          <div class="form-group">
+            <label>URL de l'affiche (image) *</label>
+            <input type="url" id="addPoster" required placeholder="https://mega.nz/file/... ou https://images.unsplash.com/..." oninput="previewImage(this.value,'addPosterPreview')">
+            <div class="image-preview" id="addPosterPreview">
+              <div class="loading"><i class="fas fa-spinner"></i></div>
+            </div>
+            <small style="color:var(--text-3);font-size:10px;margin-top:6px;display:block">💡 Supporte Mega.nz, Unsplash, ou toute URL d'image</small>
+          </div>
           
           <div id="movieVideoSection">
-            <div class="form-group"><label>Lien vidéo (YouTube, Google Drive, Mega, Pcloud) *</label><input type="url" id="addVideo" placeholder="https://mega.nz/file/... ou https://youtube.com/..."></div>
-            <div class="form-group"><label>Lien de téléchargement (optionnel)</label><input type="url" id="addDownload" placeholder="https://mega.nz/file/..."></div>
+            <div class="form-group"><label>Lien vidéo (YouTube, Google Drive, Mega, Pcloud) *</label><input type="url" id="addVideo" placeholder="https://mega.nz/file/ID#KEY"></div>
+            <div class="form-group"><label>Lien de téléchargement (optionnel)</label><input type="url" id="addDownload" placeholder="https://mega.nz/file/ID#KEY"></div>
           </div>
           
           <div id="seriesEpisodesSection" style="display:none">
             <div class="form-group">
-              <label>Épisodes (jusqu'à 10) *</label>
+              <label>Épisodes (maximum 10) *</label>
+              <div id="episodesCounter" style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700">0/10 épisodes</div>
               <div id="episodesContainer"></div>
               <button type="button" class="add-episode-btn" onclick="addEpisodeField()" id="addEpisodeBtn">
                 <i class="fas fa-plus"></i> Ajouter un épisode
@@ -620,6 +638,11 @@ section{padding:60px 0;position:relative}
 
 <button class="float-wa" onclick="openModal('register')" title="S'inscrire"><i class="fas fa-user-plus"></i></button>
 
+<div class="sync-status" id="syncStatus" style="display:none">
+  <i class="fas fa-sync-alt"></i>
+  <span id="syncStatusText">Synchronisation...</span>
+</div>
+
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><div><strong id="toastTitle"></strong><span id="toastMsg"></span></div></div>
 
@@ -631,6 +654,7 @@ var APPWRITE_CONFIG={endpoint:'',projectId:'',databaseId:'',usersCollection:'',m
 try{var savedConfig=localStorage.getItem('sfl_appwrite_config');if(savedConfig)APPWRITE_CONFIG=Object.assign(APPWRITE_CONFIG,JSON.parse(savedConfig))}catch(e){}
 
 var appwriteClient=null,appwriteAccount=null,appwriteDatabases=null,isAppwriteReady=false;
+var syncTimeout=null;
 
 function initAppwrite(){
   if(!APPWRITE_CONFIG.endpoint||!APPWRITE_CONFIG.projectId){isAppwriteReady=false;updateDbStatus('local');return false}
@@ -658,18 +682,31 @@ function updateDbStatus(type){
   if(banner)banner.style.display=type==='appwrite'?'none':'flex';
 }
 
+function showSyncStatus(text){
+  var status=document.getElementById('syncStatus');
+  var statusText=document.getElementById('syncStatusText');
+  if(status){
+    status.style.display='flex';
+    statusText.textContent=text||'Synchronisation...';
+    status.classList.add('syncing');
+    clearTimeout(syncTimeout);
+    syncTimeout=setTimeout(function(){
+      status.classList.remove('syncing');
+      statusText.textContent='Synchronisé ✓';
+      setTimeout(function(){status.style.display='none'},2000);
+    },1500);
+  }
+}
+
 // ============================================
-// MEGA.NZ URL PARSER
+// MEGA.NZ URL PARSER & IMAGE HANDLER
 // ============================================
 function parseMegaUrl(url){
   if(!url)return null;
-  // Format: https://mega.nz/file/FILE_ID#KEY
   var match=url.match(/mega\.nz\/file\/([a-zA-Z0-9_-]+)#([a-zA-Z0-9_-]+)/);
   if(match)return{fileId:match[1],key:match[2],embed:'https://mega.nz/embed#!'+match[1]+'!'+match[2],download:url};
-  // Format: https://mega.nz/embed#!FILE_ID!KEY
   match=url.match(/mega\.nz\/embed#!([a-zA-Z0-9_-]+)!([a-zA-Z0-9_-]+)/);
   if(match)return{fileId:match[1],key:match[2],embed:url,download:'https://mega.nz/file/'+match[1]+'#'+match[2]};
-  // Format: https://mega.nz/#!FILE_ID!KEY (old format)
   match=url.match(/mega\.nz\/#!([a-zA-Z0-9_-]+)!([a-zA-Z0-9_-]+)/);
   if(match)return{fileId:match[1],key:match[2],embed:'https://mega.nz/embed#!'+match[1]+'!'+match[2],download:'https://mega.nz/file/'+match[1]+'#'+match[2]};
   return null;
@@ -677,16 +714,12 @@ function parseMegaUrl(url){
 
 function getVideoEmbedUrl(url){
   if(!url)return url;
-  // Mega.nz
   var mega=parseMegaUrl(url);
   if(mega)return mega.embed;
-  // YouTube
   if(url.indexOf('youtube.com/watch')!==-1){var vid=url.split('v=')[1];if(vid)vid=vid.split('&')[0];return'https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0'}
   if(url.indexOf('youtu.be/')!==-1){var vid=url.split('youtu.be/')[1];if(vid)vid=vid.split('?')[0];return'https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0'}
   if(url.indexOf('youtube.com/embed')!==-1)return url+'?autoplay=1&rel=0';
-  // Google Drive
   if(url.indexOf('drive.google.com')!==-1){var match=url.match(/\/d\/([a-zA-Z0-9_-]+)/);if(match)return'https://drive.google.com/file/d/'+match[1]+'/preview';return url}
-  // Pcloud
   if(url.indexOf('pcloud.com')!==-1||url.indexOf('pcli.net')!==-1)return url;
   return url;
 }
@@ -698,6 +731,36 @@ function getDownloadUrl(url){
   return url;
 }
 
+function getImageUrl(url){
+  if(!url)return url;
+  var mega=parseMegaUrl(url);
+  if(mega)return mega.embed;
+  return url;
+}
+
+function previewImage(url,previewId){
+  var preview=document.getElementById(previewId);
+  if(!preview)return;
+  if(!url){preview.classList.remove('active');return}
+  
+  preview.classList.add('active');
+  preview.innerHTML='<div class="loading"><i class="fas fa-spinner"></i></div>';
+  
+  var img=new Image();
+  img.onload=function(){
+    preview.innerHTML='<img src="'+url+'" alt="Preview">';
+  };
+  img.onerror=function(){
+    var mega=parseMegaUrl(url);
+    if(mega){
+      preview.innerHTML='<img src="'+mega.embed+'" alt="Mega Image" onerror="this.parentElement.innerHTML=\'<div style=\\'padding:20px;text-align:center;color:var(--text-3)\\'><i class=\\'fas fa-image\\' style=\\'font-size:32px;margin-bottom:10px;opacity:.3\\'></i><p style=\\'font-size:11px\\'>Image Mega non disponible en preview</p></div>\'">';
+    }else{
+      preview.innerHTML='<div style="padding:20px;text-align:center;color:var(--text-3)"><i class="fas fa-image" style="font-size:32px;margin-bottom:10px;opacity:.3"></i><p style="font-size:11px">Image non disponible</p></div>';
+    }
+  };
+  img.src=url;
+}
+
 var DB={
   async getUsers(){
     if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
@@ -706,6 +769,7 @@ var DB={
     return getDB('users')||[];
   },
   async saveUser(user){
+    showSyncStatus('Sauvegarde utilisateur...');
     if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
       try{
         if(user.$id)await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id,user);
@@ -720,6 +784,7 @@ var DB={
     return true;
   },
   async updateUserStatus(userId,status){
+    showSyncStatus('Mise à jour statut...');
     if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
       try{var users=await this.getUsers();var user=users.find(function(u){return u.id===userId});if(user&&user.$id){await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id,{status:status});return true}}catch(e){console.error('updateUserStatus error:',e)}
     }
@@ -729,6 +794,7 @@ var DB={
     return true;
   },
   async deleteUser(userId){
+    showSyncStatus('Suppression utilisateur...');
     if(isAppwriteReady&&APPWRITE_CONFIG.usersCollection){
       try{var users=await this.getUsers();var user=users.find(function(u){return u.id===userId});if(user&&user.$id){await appwriteDatabases.deleteDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.usersCollection,user.$id);return true}}catch(e){console.error('deleteUser error:',e)}
     }
@@ -743,6 +809,7 @@ var DB={
     return getDB('movies')||[];
   },
   async saveMovie(movie){
+    showSyncStatus('Sauvegarde film...');
     if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
       try{
         if(movie.$id)await appwriteDatabases.updateDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,movie.$id,movie);
@@ -766,6 +833,7 @@ var DB={
     return true;
   },
   async deleteMovie(movieId){
+    showSyncStatus('Suppression film...');
     if(isAppwriteReady&&APPWRITE_CONFIG.moviesCollection){
       try{var movies=await this.getMovies();var movie=movies.find(function(m){return m.id===movieId});if(movie&&movie.$id){await appwriteDatabases.deleteDocument(APPWRITE_CONFIG.databaseId,APPWRITE_CONFIG.moviesCollection,movie.$id);return true}}catch(e){console.error('deleteMovie error:',e)}
     }
@@ -799,9 +867,6 @@ function getDB(key){try{var v=localStorage.getItem('sfl_'+key);return v?JSON.par
 function fmtDate(d){if(!d)return'—';try{var dt=new Date(d);return dt.toLocaleDateString('fr-FR')+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){return d}}
 function fmtDateShort(d){if(!d)return'—';try{return new Date(d).toLocaleDateString('fr-FR')}catch(e){return d}}
 
-// ============================================
-// DONNÉES PAR DÉFAUT AVEC LIENS MEGA.NZ
-// ============================================
 var DEFAULT_MOVIES=[
   {id:"MOV_001",title:"Inception",type:"movie",year:2010,duration:"2h 28min",genre:"Sci-Fi, Action",desc:"Un voleur qui s'infiltre dans les rêves des autres pour voler leurs secrets se voit confier la tâche inverse : implanter une idée dans l'esprit d'un PDG.",poster:"https://mega.nz/embed#!x3Vy1QRT!Yb-_RnN_ZDJimO8YYVIJOuHyVlRK39pb8oZXJj-4k88",video:"https://mega.nz/file/1r0DGA4b#FlloeoaKPXPCiqR56dd8av-hLlGTLun89HrgvmxiUz8",download:"https://mega.nz/file/1r0DGA4b#FlloeoaKPXPCiqR56dd8av-hLlGTLun89HrgvmxiUz8",episodes:[],isNew:true,isFeatured:true,views:0,addedAt:"2026-01-15"},
   {id:"MOV_002",title:"The Dark Knight",type:"movie",year:2008,duration:"2h 32min",genre:"Action, Crime",desc:"Batman doit faire face au Joker, un criminel chaotique qui plonge Gotham dans l'anarchie.",poster:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80",video:"https://www.youtube.com/embed/EXeTwQWrcwY",download:"",episodes:[],isNew:false,isFeatured:true,views:0,addedAt:"2026-01-10"},
@@ -861,14 +926,14 @@ async function renderHome(){
   if(featured.length>0){
     var main=featured[0];
     var h='<div class="featured-main" onclick="openPlayer(\''+main.id+'\')">';
-    h+='<img src="'+main.poster+'" alt="'+main.title+'" onerror="this.src=\'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80\'">';
+    h+='<img src="'+getImageUrl(main.poster)+'" alt="'+main.title+'" onerror="this.src=\'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80\'">';
     h+='<div class="overlay"><h2>'+main.title+'</h2><p>'+main.desc+'</p><button class="btn btn-primary"><i class="fas fa-play"></i> REGARDER</button></div>';
     h+='</div>';
     h+='<div class="featured-side">';
     for(var i=1;i<Math.min(featured.length,4);i++){
       var f=featured[i];
       h+='<div class="featured-item" onclick="openPlayer(\''+f.id+'\')">';
-      h+='<img src="'+f.poster+'" alt="'+f.title+'" onerror="this.src=\'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=200&q=80\'">';
+      h+='<img src="'+getImageUrl(f.poster)+'" alt="'+f.title+'" onerror="this.src=\'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=200&q=80\'">';
       h+='<div class="featured-item-info"><h4>'+f.title+'</h4><p>'+f.year+' • '+f.genre+'</p><div class="rating"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i></div></div>';
       h+='</div>';
     }
@@ -891,7 +956,7 @@ function renderMoviesGrid(movies){
     var epCount=m.episodes&&m.episodes.length?m.episodes.length:0;
     var epBadge=epCount>0?'<span style="margin-left:4px;color:var(--gold)"><i class="fas fa-list"></i> '+epCount+'</span>':'';
     h+='<div class="movie-card" onclick="openPlayer(\''+m.id+'\')">';
-    h+='<div class="movie-poster"><img src="'+m.poster+'" alt="'+m.title+'" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80\'">'+badge+'<div class="movie-badge hd">HD</div>';
+    h+='<div class="movie-poster"><img src="'+getImageUrl(m.poster)+'" alt="'+m.title+'" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80\'">'+badge+'<div class="movie-badge hd">HD</div>';
     h+='<div class="movie-overlay"><div class="play-btn"><i class="fas fa-play" style="margin-left:3px"></i></div><div class="movie-title">'+m.title+'</div><div class="movie-meta">'+m.year+' • '+m.genre+epBadge+'</div></div>';
     h+='</div>';
     h+='<div class="movie-info"><h3>'+m.title+'</h3><div class="meta"><span><i class="fas fa-calendar"></i> '+m.year+'</span><span><i class="fas fa-eye"></i> '+(m.views||0)+'</span></div></div>';
@@ -962,14 +1027,13 @@ function renderPlayer(){
   actionsHtml+='<button class="btn btn-primary btn-lg" onclick="playCurrentEpisode()"><i class="fas fa-play"></i> LECTURE PLEIN ÉCRAN</button>';
   document.getElementById('playerActions').innerHTML=actionsHtml;
   
-  // Render episodes sidebar
   var sidebar=document.getElementById('episodesSidebar');
   var list=document.getElementById('episodesList');
   var title=document.getElementById('episodesTitle');
   
   if(currentMovie.type==='series'&&currentMovie.episodes&&currentMovie.episodes.length>0){
     sidebar.style.display='block';
-    title.textContent='Épisodes ('+currentMovie.episodes.length+')';
+    title.textContent='Épisodes ('+currentMovie.episodes.length+'/10)';
     var h='';
     for(var i=0;i<currentMovie.episodes.length;i++){
       var ep=currentMovie.episodes[i];
@@ -985,7 +1049,6 @@ function renderPlayer(){
     sidebar.style.display='none';
   }
   
-  // Update video placeholder text
   var placeholderText=document.getElementById('videoPlaceholderText');
   if(currentMovie.type==='series'&&currentMovie.episodes&&currentMovie.episodes[currentEpisodeIndex]){
     placeholderText.textContent='Épisode '+currentMovie.episodes[currentEpisodeIndex].num+' - '+currentMovie.episodes[currentEpisodeIndex].title;
@@ -993,7 +1056,6 @@ function renderPlayer(){
     placeholderText.textContent='Cliquez pour lancer en plein écran';
   }
   
-  // Reset video container
   var ct=document.getElementById('videoContainer');
   ct.innerHTML='<div class="video-placeholder" onclick="playCurrentEpisode()"><div class="play-btn"><i class="fas fa-play" style="margin-left:4px"></i></div><p id="videoPlaceholderTextInner">'+placeholderText.textContent+'</p><div class="fullscreen-hint"><i class="fas fa-expand"></i> Mode cinéma disponible</div></div>';
 }
@@ -1002,7 +1064,6 @@ function selectEpisode(index){
   if(!currentMovie||!currentMovie.episodes||!currentMovie.episodes[index])return;
   currentEpisodeIndex=index;
   renderPlayer();
-  // Scroll to top on mobile
   if(window.innerWidth<1000){
     document.querySelector('.video-section').scrollIntoView({behavior:'smooth'});
   }
@@ -1169,6 +1230,24 @@ function initEpisodeFields(){
   document.getElementById('episodesContainer').innerHTML='';
   document.getElementById('addType').value='movie';
   toggleEpisodes();
+  updateEpisodesCounter();
+}
+
+function updateEpisodesCounter(){
+  var container=document.getElementById('episodesContainer');
+  var count=container.children.length;
+  var counter=document.getElementById('episodesCounter');
+  var btn=document.getElementById('addEpisodeBtn');
+  if(counter)counter.textContent=count+'/10 épisodes';
+  if(btn){
+    if(count>=10){
+      btn.disabled=true;
+      btn.innerHTML='<i class="fas fa-ban"></i> Limite atteinte (10/10)';
+    }else{
+      btn.disabled=false;
+      btn.innerHTML='<i class="fas fa-plus"></i> Ajouter un épisode ('+(10-count)+' restant'+(10-count>1?'s':'')+')';
+    }
+  }
 }
 
 function addEpisodeField(){
@@ -1186,16 +1265,17 @@ function addEpisodeField(){
     '<div class="form-group"><label>Lien vidéo (Mega, YouTube, Drive) *</label><input type="url" class="ep-video" placeholder="https://mega.nz/file/..." required></div>'+
     '<div class="form-group"><label>Lien téléchargement (optionnel)</label><input type="url" class="ep-download" placeholder="https://mega.nz/file/..."></div>';
   container.appendChild(div);
+  updateEpisodesCounter();
 }
 
 function removeEpisodeField(btn){
   btn.parentElement.remove();
-  // Renumber
   var rows=document.querySelectorAll('#episodesContainer .episode-form-row');
   for(var i=0;i<rows.length;i++){
     rows[i].querySelector('.ep-num').value=i+1;
     rows[i].querySelector('.ep-title').placeholder='Épisode '+(i+1);
   }
+  updateEpisodesCounter();
 }
 
 async function addMovie(e){
@@ -1248,6 +1328,7 @@ async function addMovie(e){
   document.getElementById('addNew').checked=true;
   document.getElementById('addFeatured').checked=false;
   document.getElementById('episodesContainer').innerHTML='';
+  document.getElementById('addPosterPreview').classList.remove('active');
   toggleEpisodes();
   
   toast((type==='series'?'Série':'Film')+' ajouté !',title+(episodes.length>0?' - '+episodes.length+' épisodes':'')+' est maintenant disponible.');
@@ -1270,7 +1351,8 @@ async function editMovie(id){
   h+='<div class="form-group"><label>Durée</label><input type="text" id="editDuration" value="'+(m.duration||'')+'"></div></div>';
   h+='<div class="form-group"><label>Genre *</label><input type="text" id="editGenre" value="'+m.genre+'" required></div>';
   h+='<div class="form-group"><label>Description *</label><textarea id="editDesc" required rows="3">'+m.desc+'</textarea></div>';
-  h+='<div class="form-group"><label>URL Affiche *</label><input type="url" id="editPoster" value="'+m.poster+'" required></div>';
+  h+='<div class="form-group"><label>URL Affiche *</label><input type="url" id="editPoster" value="'+m.poster+'" required oninput="previewImage(this.value,\'editPosterPreview\')"></div>';
+  h+='<div class="image-preview" id="editPosterPreview"><img src="'+getImageUrl(m.poster)+'" alt="Preview" onerror="this.parentElement.style.display=\'none\'"></div>';
   
   h+='<div id="editMovieVideoSection" style="'+(m.type==='movie'?'':'display:none')+'">';
   h+='<div class="form-group"><label>Lien vidéo *</label><input type="url" id="editVideo" value="'+(m.video||'')+'"></div>';
@@ -1278,7 +1360,7 @@ async function editMovie(id){
   h+='</div>';
   
   h+='<div id="editSeriesEpisodesSection" style="'+(m.type==='series'?'':'display:none')+'">';
-  h+='<div class="form-group"><label>Épisodes</label><div id="editEpisodesContainer"></div>';
+  h+='<div class="form-group"><label>Épisodes (max 10)</label><div id="editEpisodesCounter" style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700">0/10 épisodes</div><div id="editEpisodesContainer"></div>';
   h+='<button type="button" class="add-episode-btn" onclick="addEditEpisodeField()"><i class="fas fa-plus"></i> Ajouter un épisode</button></div>';
   h+='</div>';
   
@@ -1292,12 +1374,12 @@ async function editMovie(id){
   ct.innerHTML=h;
   ov.classList.add('open');
   
-  // Load episodes
   if(m.type==='series'&&m.episodes){
     for(var i=0;i<m.episodes.length;i++){
       addEditEpisodeField(m.episodes[i]);
     }
   }
+  updateEditEpisodesCounter();
 }
 
 function toggleEditEpisodes(){
@@ -1306,13 +1388,22 @@ function toggleEditEpisodes(){
   document.getElementById('editSeriesEpisodesSection').style.display=type==='series'?'block':'none';
 }
 
+function updateEditEpisodesCounter(){
+  var container=document.getElementById('editEpisodesContainer');
+  var counter=document.getElementById('editEpisodesCounter');
+  if(container&&counter){
+    var count=container.children.length;
+    counter.textContent=count+'/10 épisodes';
+  }
+}
+
 function addEditEpisodeField(ep){
   var container=document.getElementById('editEpisodesContainer');
   var count=container.children.length;
   if(count>=10){toast('Limite atteinte','Maximum 10 épisodes.');return}
   var div=document.createElement('div');
   div.className='episode-form-row';
-  div.innerHTML='<div class="remove-episode" onclick="this.parentElement.remove()" title="Supprimer"><i class="fas fa-times"></i></div>'+
+  div.innerHTML='<div class="remove-episode" onclick="this.parentElement.remove();updateEditEpisodesCounter()" title="Supprimer"><i class="fas fa-times"></i></div>'+
     '<div class="form-row">'+
       '<div class="form-group"><label>Numéro</label><input type="number" class="ep-num" value="'+(ep?ep.num:count+1)+'" min="1" max="10" required></div>'+
       '<div class="form-group"><label>Titre</label><input type="text" class="ep-title" value="'+(ep?ep.title:'')+'" placeholder="Épisode '+(count+1)+'" required></div>'+
@@ -1320,6 +1411,7 @@ function addEditEpisodeField(ep){
     '<div class="form-group"><label>Lien vidéo *</label><input type="url" class="ep-video" value="'+(ep?ep.video:'')+'" placeholder="https://mega.nz/file/..." required></div>'+
     '<div class="form-group"><label>Lien téléchargement</label><input type="url" class="ep-download" value="'+(ep?ep.download||'':'')+'" placeholder="https://mega.nz/file/..."></div>';
   container.appendChild(div);
+  updateEditEpisodesCounter();
 }
 
 async function saveMovie(e,id){
@@ -1567,6 +1659,9 @@ window.toggleEpisodes=toggleEpisodes;
 window.toggleEditEpisodes=toggleEditEpisodes;
 window.addEpisodeField=addEpisodeField;
 window.addEditEpisodeField=addEditEpisodeField;
+window.removeEpisodeField=removeEpisodeField;
+window.previewImage=previewImage;
+window.updateEditEpisodesCounter=updateEditEpisodesCounter;
 
 window.addEventListener('scroll',function(){
   var header=document.getElementById('mainHeader');
