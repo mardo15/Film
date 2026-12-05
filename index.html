@@ -208,5 +208,20 @@ function panel(){
 }
 chips();draw();
 </script>
+<script>
+/* ===== PUBLICITÉ : 1 clic, puis une nouvelle fois seulement après 5 h ===== */
+(function(){
+  var KEY="sfl_ad_t",DELAY=5*60*60*1000,last=LS.get(KEY,0);
+  if(LS.get("sfl_admin",null))return; /* pas de pub sur l’appareil du propriétaire */
+  if(Date.now()-last<DELAY)return;
+  function loadAds(){
+    var j=window,s="f53b9618cf530e48dcbb94746105b140",k=[["siteId",946-287*749+5541897],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],d=["d3d3LnhhZHNtYXJ0LmNvbS9xbW90YS5taW4uY3Nz","ZDExZW5xMnJ5bXkweWwuY2xvdWRmcm9udC5uZXQvdS94cmVhZHkubWluLmpz"],f=-1,u,e,w=function(){clearTimeout(e);f++;if(d[f]&&!(1822416955000<(new Date).getTime()&&1<f)){u=j.document.createElement("script");u.type="text/javascript";u.async=!0;var i=j.document.getElementsByTagName("script")[0];u.src="https://"+atob(d[f]);u.crossOrigin="anonymous";u.onerror=w;u.onload=function(){clearTimeout(e);j[s.slice(0,16)+s.slice(0,16)]||w()};e=setTimeout(w,5E3);i.parentNode.insertBefore(u,i)}};if(!j[s]){try{Object.freeze(j[s]=k)}catch(e){}w()}
+  }
+  loadAds();
+  /* au premier vrai clic du visiteur, on mémorise l’heure : plus de pub pendant 5 h */
+  function mark(ev){if(!ev.isTrusted)return;LS.set(KEY,Date.now());document.removeEventListener("click",mark,true)}
+  document.addEventListener("click",mark,true);
+})();
+</script>
 </body>
 </html>
