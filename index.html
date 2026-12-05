@@ -1,131 +1,212 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10131c">
-<title>CINÉMA — Films & Séries</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Série & Films for Life</title>
 <style>
-:root{--bg:#0b0e15;--panel:#141a26;--panel2:#1b2332;--gold:#e8bd68;--text:#f5f5f7;--muted:#a9b0bf;--line:#293244}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0b0e15ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1250px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--gold)}
-.navlinks{display:flex;gap:10px;flex-wrap:wrap}.navlinks button,.filter button{background:transparent;border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:22px;cursor:pointer}
-.navlinks button.active,.filter button.active{background:var(--gold);color:#17130b;border-color:var(--gold);font-weight:bold}
-.hero{max-width:1250px;margin:25px auto 10px;padding:45px 25px;border-radius:22px;background:linear-gradient(90deg,#111722 10%,#111722b8 60%,#11172255),url('https://images.unsplash.com/photo-1489599849927-2ee91d3cd3a7?w=1600') center/cover;min-height:280px;display:flex;align-items:end}
-.hero h1{font-size:clamp(30px,5vw,54px);margin:0 0 10px}.hero p{color:#e0e3e9;max-width:560px;line-height:1.6;margin:0 0 18px}.gold{color:var(--gold)}
-main{max-width:1250px;margin:25px auto;padding:0 20px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0}
-input,select,textarea{background:#0e1420;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;width:100%}
-.search{max-width:340px}.filter{display:flex;gap:8px;flex-wrap:wrap}
-.section-title{font-size:23px;margin:30px 0 15px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222}.cardbody{padding:12px}.card h3{font-size:15px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}
-.tag{display:inline-block;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
-.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
-footer{text-align:center;padding:35px 15px;color:var(--muted);border-top:1px solid var(--line);margin-top:45px}
-.modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(950px,100%);max-height:94vh;overflow:auto;padding:18px}
-.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{background:#30394a;color:white;border:0;border-radius:9px;padding:9px 13px;cursor:pointer}
-.player{width:100%;aspect-ratio:16/9;background:#05070b;border:0;border-radius:12px;margin:12px 0}.player iframe{width:100%;height:100%;border:0;border-radius:12px}.player video{width:100%;height:100%;background:#000}
-.primary{background:var(--gold);color:#1b160c;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer}
-.secondary{background:#263144;color:white;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
-.admin{display:none;position:fixed;inset:0;background:#080b11;z-index:50;overflow:auto;padding:20px}.admin.show{display:block}.adminwrap{max-width:1050px;margin:auto}.adminbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.adminnav button{padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:white;cursor:pointer}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field.full{grid-column:1/-1}.adminpanel{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:14px;margin:15px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--panel2);padding:18px;border-radius:12px}.stat strong{display:block;font-size:28px;color:var(--gold);margin-top:8px}
-.itemrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-@media(max-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero{margin:15px 12px;min-height:240px;padding:25px 18px}.nav{padding:12px}.logo{font-size:18px}.navlinks button{padding:8px 10px;font-size:12px}main{padding:0 12px}.formgrid,.stats{grid-template-columns:1fr}.field.full{grid-column:auto}.search{max-width:none;width:100%}.toolbar{align-items:stretch}.filter{overflow-x:auto;flex-wrap:nowrap}.filter button{white-space:nowrap}.dialog{padding:12px}.player{aspect-ratio:9/16;max-height:72vh}.player iframe{height:100%}}
+:root{--bg:#0b0b10;--card:#16161f;--line:#262633;--tx:#f3f3f7;--mu:#9a9ab0;--ac:#e50914;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,11,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px}.logo b{color:var(--ac)}
+.search{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 14px;font-size:15px}
+.hero{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 85% 0%,#7a0f1c 0%,#2a0a22 45%,#0b0b10 100%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1200px;margin:auto;padding:70px 16px 36px;background:linear-gradient(transparent,rgba(11,11,16,.85))}
+.hero .kick{display:inline-block;background:var(--ac);font-size:12px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:6px;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,54px);line-height:1.05;max-width:700px}.hero p{margin:0 0 20px;color:#d2d2e0;max-width:540px;line-height:1.55}
+.usr{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.usr:hover{border-color:var(--ac)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1200px;margin:auto}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:8px 16px 40px;max-width:1200px;margin:auto}
+.card{cursor:pointer;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.poster{aspect-ratio:2/3;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;position:relative}
+.poster span{font-weight:800;font-size:17px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);font-size:11px;padding:3px 8px;border-radius:6px}
+.meta{padding:10px 12px;font-size:13px;color:var(--mu)}.meta b{display:block;color:var(--tx);font-size:14px;margin-bottom:2px}
+.empty{padding:40px 16px;text-align:center;color:var(--mu)}
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--mu);font-size:13px}
+footer button{background:none;border:0;color:#3a3a4a;cursor:pointer;font-size:13px}
+.modal{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;display:none}.modal.open{display:block}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.top h2{flex:1;margin:0;font-size:17px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+.btn.red{background:var(--ac);border-color:var(--ac)}
+.pbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin:0 auto;max-width:1100px}
+.pbox iframe,.pbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cover{position:absolute;top:0;right:0;width:70px;height:70px;z-index:3}
+.noV{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);text-align:center;padding:20px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;padding:16px;max-width:1100px;margin:auto}
+.eps .btn.on{background:var(--ac);border-color:var(--ac)}
+.info{padding:0 16px 40px;max-width:1100px;margin:auto;color:var(--mu);font-size:14px}
+@media(max-width:700px){.pbox{aspect-ratio:auto;height:min(60vh,100vw*.5625*1.6)}}
+.panel{max-width:900px;margin:auto;padding:16px 16px 60px}
+.panel h3{margin:24px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:26px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.wrap{overflow-x:auto}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font-size:15px;margin-bottom:8px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">CINÉ<span>MAX</span></div><div class="navlinks"><button class="active" data-kind="all">Accueil</button><button data-kind="film">Films</button><button data-kind="serie">Séries</button></div></div></header>
-<section class="hero"><div><div class="tag">VOTRE ESPACE CINÉMA</div><h1>Vos histoires.<br><span class="gold">Votre cinéma.</span></h1><p>Découvrez une sélection de films et de séries dans une interface moderne, pensée pour votre téléphone, votre tablette et votre ordinateur.</p><button class="primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer le catalogue</button></div></section>
-<main id="catalogue"><div class="toolbar"><div><h2 class="section-title" style="margin:0">Le catalogue</h2><div class="small" id="countLabel">Films et séries</div></div><input class="search" id="search" placeholder="Rechercher un titre..." /></div><div class="filter"><button class="active" data-filter="all">Tout</button><button data-filter="film">Films</button><button data-filter="serie">Séries</button></div><div class="grid" id="grid"></div></main>
-<footer>© <span id="year"></span> CINÉMAX — Plateforme de divertissement</footer>
+<header>
+  <div class="logo">Série &amp; Films <b>for Life</b></div>
+  <input class="search" id="q" placeholder="Rechercher un film ou une série…">
+  <button class="usr" id="adm2" aria-label="Connexion administrateur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button>
+</header>
+<section class="hero"><svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ff3b4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b4a" stop-opacity="0"/></radialGradient></defs><circle cx="930" cy="170" r="260" fill="url(#gl)"/><polygon points="930,-20 640,420 1220,420" fill="url(#b1)"/><g transform="rotate(-12 900 200)" fill="#0b0b10" fill-opacity=".55" stroke="#fff" stroke-opacity=".18"><rect x="560" y="150" width="700" height="110" rx="6"/><g fill="#fff" fill-opacity=".2" stroke="none"><rect x="580" y="160" width="22" height="14" rx="3"/><rect x="640" y="160" width="22" height="14" rx="3"/><rect x="700" y="160" width="22" height="14" rx="3"/><rect x="760" y="160" width="22" height="14" rx="3"/><rect x="820" y="160" width="22" height="14" rx="3"/><rect x="880" y="160" width="22" height="14" rx="3"/><rect x="940" y="160" width="22" height="14" rx="3"/><rect x="1000" y="160" width="22" height="14" rx="3"/><rect x="1060" y="160" width="22" height="14" rx="3"/><rect x="1120" y="160" width="22" height="14" rx="3"/><rect x="580" y="246" width="22" height="14" rx="3"/><rect x="640" y="246" width="22" height="14" rx="3"/><rect x="700" y="246" width="22" height="14" rx="3"/><rect x="760" y="246" width="22" height="14" rx="3"/><rect x="820" y="246" width="22" height="14" rx="3"/><rect x="880" y="246" width="22" height="14" rx="3"/><rect x="940" y="246" width="22" height="14" rx="3"/><rect x="1000" y="246" width="22" height="14" rx="3"/><rect x="1060" y="246" width="22" height="14" rx="3"/><rect x="1120" y="246" width="22" height="14" rx="3"/></g></g><circle cx="930" cy="190" r="78" fill="#e50914"/><circle cx="930" cy="190" r="98" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><polygon points="907,153 907,227 971,190" fill="#fff"/></svg><div class="in"><span class="kick">STREAMING GRATUIT</span><h1>Votre cinéma, partout avec vous.</h1><p>Plus de 50 films et séries à regarder sans inscription, sur téléphone, tablette ou ordinateur.</p><button class="btn red" onclick="document.getElementById('chips').scrollIntoView({behavior:'smooth'})">▶ Découvrir le catalogue</button></div></section>
+<div class="chips" id="chips"></div>
+<main class="grid" id="grid"></main>
+<footer>© 2026 Série &amp; Films for Life — Tous droits réservés <button id="adm" aria-label="Espace réservé">•</button></footer>
 
-<div class="modal" id="watchModal"><div class="dialog"><div class="dialoghead"><div><div class="tag" id="watchType">LECTURE</div><h2 id="watchTitle" style="margin:4px 0"></h2></div><button class="close" onclick="closeWatch()">Fermer ✕</button></div><div id="episodeArea"></div><div class="player" id="player"></div><p id="watchDesc" class="small"></p></div></div>
+<div class="modal" id="pm">
+  <div class="top"><h2 id="pt"></h2><button class="btn" id="fs">Plein écran</button><button class="btn red" id="pc">Fermer ✕</button></div>
+  <div class="pbox" id="pbox"></div>
+  <div class="eps" id="eps"></div>
+  <div class="info" id="pinfo"></div>
+</div>
 
-<div class="admin" id="admin">
-<div class="adminwrap"><div class="adminbar"><div><div class="tag">ESPACE PRIVÉ</div><h1 style="margin:4px 0">Administration CINÉMAX</h1></div><button class="secondary" onclick="closeAdmin()">Quitter l'administration</button></div>
-<div class="adminnav"><button onclick="showAdminTab('stats')">Statistiques</button><button onclick="showAdminTab('add')">Ajouter un contenu</button><button onclick="showAdminTab('list')">Gérer le catalogue</button><button onclick="showAdminTab('help')">Aide / code</button></div>
-<div id="adminContent"></div></div></div>
+<div class="modal" id="am"></div>
+
 <script>
-/* ===================== CONFIGURATION =====================
-   1) Changez le mot de passe ADMIN_PASSWORD.
-   2) Pour ajouter du contenu directement dans le code, utilisez
-      les exemples du tableau CATALOGUE ci-dessous.
-   3) Image : URL publique directe d'une affiche JPG/PNG/WebP.
-   4) Vidéo : lien Google Drive ou MEGA. Voir les formats dans l'aide.
-   Les statistiques localStorage sont locales à cet appareil/navigateur.
-========================================================== */
-const ADMIN_PASSWORD = "ChangeMoi-2026";
-const CATALOGUE = [
- {id:"film01",type:"film",title:"Film exemple 01",year:"2026",genre:"Action",image:"https://images.unsplash.com/photo-1489599849927-2ee91d3cd3a7?w=500",video:"",description:"Remplacez ce contenu de démonstration par votre film."},
- {id:"film02",type:"film",title:"Film exemple 02",year:"2026",genre:"Drame",image:"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500",video:"",description:"Ajoutez ici une courte présentation du film."},
- {id:"serie01",type:"serie",title:"Série exemple",year:"2026",genre:"Aventure",image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500",description:"Série de démonstration : ajoutez les liens de chaque épisode.",episodes:[
-  {title:"Épisode 1",video:""},{title:"Épisode 2",video:""},{title:"Épisode 3",video:""},{title:"Épisode 4",video:""},{title:"Épisode 5",video:""},{title:"Épisode 6",video:""},{title:"Épisode 7",video:""},{title:"Épisode 8",video:""},{title:"Épisode 9",video:""},{title:"Épisode 10",video:""}
- ]}
-];
-const STORE="cinemax_catalog_v1", VIEWS="cinemax_views_v1";
-let items=loadItems(), currentKind="all", currentWatch=null;
-function loadItems(){try{let saved=JSON.parse(localStorage.getItem(STORE));return Array.isArray(saved)?saved:CATALOGUE}catch(e){return CATALOGUE}}
-function saveItems(){localStorage.setItem(STORE,JSON.stringify(items))}
-function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const filtered=items.filter(x=>(currentKind==="all"||x.type===currentKind)&&(`${x.title} ${x.genre||""} ${x.year||""}`).toLowerCase().includes(q));
- document.getElementById("countLabel").textContent=`${filtered.length} contenu(s) disponible(s)`;
- document.getElementById("grid").innerHTML=filtered.length?filtered.map(x=>`<article class="card" onclick="openItem('${x.id}')"><img class="poster" src="${escapeHTML(x.image||"")}" onerror="this.src='https://placehold.co/500x750/171d29/e8bd68?text=Affiche'" alt="Affiche de ${escapeHTML(x.title)}"><div class="cardbody"><div class="tag">${x.type==="film"?"FILM":"SÉRIE"}</div><h3>${escapeHTML(x.title)}</h3><div class="meta">${escapeHTML(x.year||"")} ${x.genre?"• "+escapeHTML(x.genre):""}</div></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">Aucun contenu trouvé. L'administrateur peut ajouter des films et des séries.</div>`;
-}
-function openItem(id){const x=items.find(a=>a.id===id);if(!x)return;currentWatch=x;document.getElementById("watchTitle").textContent=x.title;document.getElementById("watchType").textContent=x.type==="film"?"FILM":"SÉRIE";document.getElementById("watchDesc").textContent=x.description||"";
- const area=document.getElementById("episodeArea");
- if(x.type==="serie"){area.innerHTML=`<label class="small">Choisir un épisode</label><select id="episodeSelect" onchange="playEpisode(${JSON.stringify(id)},this.value)">${(x.episodes||[]).map((e,i)=>`<option value="${i}">${escapeHTML(e.title||"Épisode "+(i+1))}</option>`).join("")}</select>`;playEpisode(id,"0")}
- else{area.innerHTML="";playVideo(x.video,id,"film")}
- document.getElementById("watchModal").classList.add("show");
-}
-function playEpisode(id,index){const x=items.find(a=>a.id===id);const ep=x?.episodes?.[Number(index)];if(ep)playVideo(ep.video,id,"episode-"+index)}
-function driveEmbed(url){let m=url.match(/\/file\/d\/([^/]+)/)||url.match(/[?&]id=([^&]+)/);return m?"https://drive.google.com/file/d/"+m[1]+"/preview":url}
-function megaEmbed(url){if(url.includes("mega.nz/file/"))return url.replace("/file/","/embed/");return url}
-function playVideo(url,id,part){
- const p=document.getElementById("player");p.innerHTML="";
- if(!url){p.innerHTML='<div style="height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:#a9b0bf">Aucun lien vidéo ajouté pour ce contenu.<br>Ajoutez le lien dans l'administration.</div>';return}
- const src=/drive.google.com/.test(url)?driveEmbed(url):megaEmbed(url);
- if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){let v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=url;v.onplay=()=>recordView(id,part);p.appendChild(v)}
- else{let f=document.createElement("iframe");f.src=src;f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.onload=()=>recordView(id,part);p.appendChild(f)}
-}
-function recordView(id,part){let all=JSON.parse(localStorage.getItem(VIEWS)||"{}");let key=id+"_"+part;all[key]=(all[key]||0)+1;localStorage.setItem(VIEWS,JSON.stringify(all))}
-function closeWatch(){document.getElementById("watchModal").classList.remove("show");document.getElementById("player").innerHTML=""}
-document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-kind]").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentKind=b.dataset.kind;render()}));
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentKind=b.dataset.filter;document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x.dataset.kind===currentKind));render()}));
-document.getElementById("year").textContent=new Date().getFullYear();render();
+/* ============ CONFIGURATION ============ */
+/* Le compte administrateur se crée directement sur le site (icône en haut à droite). */
 
-/* Admin : raccourci discret Ctrl + Shift + A (sur téléphone, appuyez 5 fois sur le logo). */
-let logoTaps=0,logoTimer;document.querySelector(".logo").addEventListener("click",()=>{logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1600);if(logoTaps>=5){logoTaps=0;loginAdmin()}});
-document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();loginAdmin()}});
-function loginAdmin(){const pass=prompt("Mot de passe administrateur :");if(pass===ADMIN_PASSWORD){document.getElementById("admin").classList.add("show");showAdminTab("stats")}else if(pass!==null)alert("Mot de passe incorrect.")}
-function closeAdmin(){document.getElementById("admin").classList.remove("show")}
-function showAdminTab(tab){const c=document.getElementById("adminContent");if(tab==="stats"){let v=JSON.parse(localStorage.getItem(VIEWS)||"{}"),total=Object.values(v).reduce((a,b)=>a+b,0);c.innerHTML=`<h2>Vue d'ensemble</h2><div class="stats"><div class="stat">Contenus<strong>${items.length}</strong></div><div class="stat">Films<strong>${items.filter(x=>x.type==="film").length}</strong></div><div class="stat">Séries<strong>${items.filter(x=>x.type==="serie").length}</strong></div><div class="stat">Lectures comptabilisées<strong>${total}</strong></div><div class="stat">Épisodes<strong>${items.filter(x=>x.type==="serie").reduce((n,x)=>n+(x.episodes||[]).length,0)}</strong></div></div><p class="small">Les chiffres sont enregistrés uniquement dans ce navigateur. Ils ne regroupent pas les vues des visiteurs sur d'autres téléphones.</p><button class="secondary" onclick="exportData()">Exporter catalogue + statistiques</button>`}
-if(tab==="add"){c.innerHTML=`<h2>Ajouter un film ou une série</h2><div class="adminpanel"><form id="addForm" class="formgrid">
-<div class="field"><label>Type</label><select id="fType"><option value="film">Film</option><option value="serie">Série</option></select></div><div class="field"><label>Titre</label><input id="fTitle" required placeholder="Titre du contenu"></div>
-<div class="field"><label>Année</label><input id="fYear" placeholder="2026"></div><div class="field"><label>Genre</label><input id="fGenre" placeholder="Action, drame..."></div>
-<div class="field full"><label>Lien de l'affiche (URL image directe)</label><input id="fImage" required placeholder="https://.../affiche.jpg"></div>
-<div class="field full" id="filmLink"><label>Lien vidéo (Google Drive / MEGA / MP4)</label><input id="fVideo" placeholder="Lien de lecture"></div>
-<div class="field full"><label>Description</label><textarea id="fDesc" rows="3" placeholder="Résumé du film ou de la série"></textarea></div>
-<div class="field full" id="episodeLinks" style="display:none"><label>Liens des épisodes (10 lignes minimum conseillé)</label><textarea id="fEpisodes" rows="10" placeholder="Un lien vidéo par ligne, dans l'ordre des épisodes"></textarea></div>
-<div class="field full"><button class="primary" type="submit">Enregistrer le contenu</button></div></form></div><p class="small">Pour une série, saisissez un lien par ligne. Les épisodes seront nommés automatiquement de 1 à 10 (ou davantage).</p>`;
-const type=document.getElementById("fType");type.onchange=()=>{let s=type.value==="serie";document.getElementById("filmLink").style.display=s?"none":"block";document.getElementById("episodeLinks").style.display=s?"block":"none"};document.getElementById("addForm").onsubmit=addContent}
-if(tab==="list"){c.innerHTML=`<h2>Gérer le catalogue (${items.length})</h2><div class="adminpanel">${items.map(x=>`<div class="itemrow"><div><b>${escapeHTML(x.title)}</b><div class="small">${x.type==="film"?"Film":"Série"} • ${x.type==="serie"?(x.episodes||[]).length+" épisodes":"Film"}</div></div><button class="secondary" onclick="deleteItem('${x.id}')">Supprimer</button></div>`).join("")||"Aucun contenu."}</div>`}
-if(tab==="help"){c.innerHTML=`<h2>Guide rapide</h2><div class="adminpanel"><h3>Ajouter les liens directement dans le code</h3><p>Ouvrez le fichier HTML avec un éditeur de texte et trouvez le tableau <b>CATALOGUE</b> près du début du script. Chaque objet film utilise les champs <code>title</code>, <code>image</code>, <code>video</code> et <code>description</code>.</p><pre style="white-space:pre-wrap;color:#e8bd68;background:#0b0e15;padding:12px;border-radius:8px">{
- type:"film",
- title:"Mon film",
- image:"https://site.com/affiche.jpg",
- video:"https://drive.google.com/file/d/ID/view",
- description:"Résumé du film"
-}</pre><h3>Google Drive</h3><p>Partagez le fichier vidéo en lecture autorisée par lien, puis collez son URL de partage. Le site transforme le format /file/d/ID/view en lecteur /preview. Vérifiez les limites de lecture et de partage Google Drive.</p><h3>MEGA</h3><p>Utilisez un lien de fichier MEGA compatible avec l'intégration. Selon le type de lien et les règles MEGA, la lecture intégrée peut ne pas fonctionner. Dans ce cas, utilisez un hébergeur vidéo qui autorise l'intégration.</p><h3>Images</h3><p>Collez une URL publique directe qui se termine généralement par .jpg, .png ou .webp. Évitez les liens de page Google Drive qui ne sont pas des liens directs d'image.</p><h3>Limite importante</h3><p>Cette version fonctionne sans base de données. Les contenus ajoutés depuis le panneau sont sauvegardés dans le navigateur utilisé. Les statistiques sont locales et ne représentent pas les vues de tous les visiteurs. Pour des statistiques globales fiables et une gestion partagée, il faudra un serveur/base de données.</p></div>`}}
-function addContent(e){e.preventDefault();let type=document.getElementById("fType").value,title=document.getElementById("fTitle").value.trim(),image=document.getElementById("fImage").value.trim();let x={id:"c"+Date.now(),type,title,image,year:document.getElementById("fYear").value,genre:document.getElementById("fGenre").value,description:document.getElementById("fDesc").value};if(type==="film")x.video=document.getElementById("fVideo").value.trim();else{x.episodes=document.getElementById("fEpisodes").value.split(/\n/).map(s=>s.trim()).filter(Boolean).map((video,i)=>({title:"Épisode "+(i+1),video}))}items.unshift(x);saveItems();render();showAdminTab("list");alert("Contenu ajouté.");}
-function deleteItem(id){if(confirm("Supprimer ce contenu ?")){items=items.filter(x=>x.id!==id);saveItems();render();showAdminTab("list")}}
-function exportData(){let data={catalogue:items,views:JSON.parse(localStorage.getItem(VIEWS)||"{}")};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cinemax-sauvegarde.json";a.click();URL.revokeObjectURL(a.href)}
+/* ============ CATALOGUE (modifiable ici) ============
+   Films   : ["Titre","Genre",Année,"LIEN Google Drive ou Mega"]
+   Séries  : ["Titre","Genre",Année,["lien ép.1","lien ép.2", … 10 liens]]  */
+var FILMS=[
+["Les Ombres de Minuit","Thriller",2023,""],["Retour à Port-au-Prince","Drame",2022,""],["Le Dernier Rempart","Action",2024,""],
+["Cœurs en Fuite","Romance",2021,""],["La Valise Rouge","Comédie",2023,""],["Terre de Feu","Action",2022,""],
+["Un Été à Jacmel","Romance",2024,""],["Le Code Secret","Thriller",2023,""],["Frères de Sang","Drame",2020,""],
+["Mission Zéro","Action",2024,""],["La Maison du Lac","Famille",2021,""],["Pardon, Maman","Drame",2022,""],
+["Quand la Nuit Tombe","Thriller",2023,""],["Rires en Cascade","Comédie",2022,""],["Le Grand Départ","Famille",2024,""],
+["Sous le Soleil de Cap-Haïtien","Romance",2021,""],["Opération Tonnerre","Action",2023,""],["L’Héritage","Drame",2020,""],
+["Le Témoin","Thriller",2022,""],["Nos Plus Belles Années","Romance",2024,""],["La Course Folle","Comédie",2021,""],
+["Les Gardiens du Nord","Action",2023,""],["Le Secret de Grand-Père","Famille",2022,""],["Dernier Appel","Thriller",2024,""],
+["Les Chemins de l’Espoir","Drame",2021,""],["Mariage en Pagaille","Comédie",2023,""],["Horizon Perdu","Action",2022,""],
+["Une Promesse","Romance",2020,""],["Le Petit Héros","Famille",2024,""],["Le Verdict","Drame",2023,""]
+];
+var SERIES=[
+["Les Frères Delmas","Drame",2024],["Capitale","Thriller",2023],["Amour et Destin","Romance",2024],["La Brigade","Action",2023],
+["Vie de Quartier","Comédie",2022],["Le Clan","Thriller",2024],["Les Héritiers","Drame",2023],["Rue des Rêves","Romance",2022],
+["Zone Rouge","Action",2024],["La Famille Pierre","Famille",2023],["Nuits Blanches","Thriller",2022],["Secrets de Famille","Drame",2024],
+["Les Colocs","Comédie",2023],["Cœur de Lion","Action",2022],["Passion Tropicale","Romance",2024],["Le Réseau","Thriller",2023],
+["Au Fil des Jours","Drame",2022],["Grandir Ensemble","Famille",2024],["Alerte Maximum","Action",2023],["Le Bon Voisin","Comédie",2022]
+];
+
+/* ============ OUTILS ============ */
+var $=function(s){return document.querySelector(s)};
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var BASE=[];
+FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3],img:""})});
+SERIES.forEach(function(s,i){BASE.push({id:"s"+i,type:"serie",t:s[0],g:s[1],y:s[2],e:s[3]||Array(10).fill(""),img:""})});
+function all(){var h=LS.get("sfl_hidden",[]);return BASE.concat(LS.get("sfl_custom",[])).filter(function(x){return h.indexOf(x.id)<0})}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function bg(x){if(x.img)return"background-image:linear-gradient(transparent 40%,rgba(0,0,0,.85)),url('"+esc(x.img)+"')";var h=hue(x.t);return"background-image:linear-gradient(160deg,hsl("+h+",60%,32%),hsl("+((h+50)%360)+",65%,12%))"}
+function embed(u){
+  u=(u||"").trim();if(!u)return"";
+  var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if(m)return{k:"f",s:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+  if(/mega\.nz\/file\//.test(u))return{k:"f",s:u.replace("/file/","/embed/")};
+  if(/mega\.nz\/#!/.test(u))return{k:"f",s:u.replace("mega.nz/#!","mega.nz/embed#!")};
+  if(/\.(mp4|webm|m3u8)(\?|$)/i.test(u))return{k:"v",s:u};
+  return{k:"f",s:u};
+}
+
+/* ============ CATALOGUE AFFICHÉ ============ */
+var cat="Tout",query="";
+var CATS=["Tout","Films","Séries","Action","Drame","Comédie","Romance","Thriller","Famille"];
+function chips(){$("#chips").innerHTML=CATS.map(function(c){return'<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+$("#chips").onclick=function(e){var c=e.target.dataset.c;if(c){cat=c;chips();draw()}};
+$("#q").oninput=function(){query=this.value.toLowerCase();draw()};
+function draw(){
+  var l=all().filter(function(x){
+    var ok=cat==="Tout"||(cat==="Films"&&x.type==="film")||(cat==="Séries"&&x.type==="serie")||x.g===cat;
+    return ok&&x.t.toLowerCase().indexOf(query)>=0});
+  $("#grid").innerHTML=l.length?l.map(function(x){
+    return'<div class="card" data-id="'+x.id+'"><div class="poster" style="'+bg(x)+'"><div class="tag">'+(x.type==="film"?"Film":"Série · "+x.e.length+" ép.")+'</div><span>'+esc(x.t)+'</span></div><div class="meta"><b>'+esc(x.t)+'</b>'+esc(x.g)+' · '+esc(x.y)+'</div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">Aucun résultat.</div>';
+}
+$("#grid").onclick=function(e){var c=e.target.closest(".card");if(c)openItem(c.dataset.id)};
+
+/* ============ LECTEUR ============ */
+var cur=null;
+function addView(id,ep){var v=LS.get("sfl_views",{});v[id]=(v[id]||0)+1;if(ep)v[id+":"+ep]=(v[id+":"+ep]||0)+1;LS.set("sfl_views",v)}
+function openItem(id){
+  cur=all().filter(function(x){return x.id===id})[0];if(!cur)return;
+  $("#pt").textContent=cur.t;$("#pm").classList.add("open");document.body.style.overflow="hidden";
+  $("#pinfo").innerHTML=esc(cur.g)+" · "+esc(cur.y)+(cur.type==="serie"?" · "+cur.e.length+" épisodes":"");
+  if(cur.type==="film"){$("#eps").innerHTML="";play(cur.v,0)}
+  else{$("#eps").innerHTML=cur.e.map(function(_,i){return'<button class="btn" data-n="'+(i+1)+'">Épisode '+(i+1)+'</button>'}).join("");play(cur.e[0],1)}
+}
+function play(u,n){
+  var b=$("#pbox"),e=embed(u);
+  document.querySelectorAll("#eps .btn").forEach(function(x){x.classList.toggle("on",+x.dataset.n===n)});
+  if(!e){b.innerHTML='<div class="noV">Cette vidéo sera bientôt disponible.</div>';return}
+  addView(cur.id,n);
+  b.innerHTML=e.k==="v"?'<video controls autoplay playsinline src="'+esc(e.s)+'"></video>':'<iframe src="'+esc(e.s)+'" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="cover"></div>';
+}
+$("#eps").onclick=function(e){var n=e.target.dataset.n;if(n)play(cur.e[n-1],+n)};
+$("#pc").onclick=function(){$("#pbox").innerHTML="";$("#pm").classList.remove("open");document.body.style.overflow=""};
+$("#fs").onclick=function(){var b=$("#pbox");try{(b.requestFullscreen||b.webkitRequestFullscreen).call(b);if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}};
+
+/* ============ ESPACE ADMIN (caché) ============ */
+var isAdmin=false;
+function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode("sfl:"+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(btoa(unescape(encodeURIComponent(s))))}}
+var SETUP_HASH="dfcdee549e060b61d3059fc8674ce8da875f269ac3792983a8a6f65e358adbd4";
+function authUI(){
+  var acc=LS.get("sfl_admin",null);
+  $("#am").innerHTML='<div class="top"><h2>'+(acc?"Connexion administrateur":"Accès administrateur")+'</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password">'+(acc?'':'<input type="password" id="ap2" placeholder="Confirmer le mot de passe"><input type="password" id="ac" placeholder="Code secret du propriétaire"><p style="color:var(--mu);font-size:13px">Première utilisation : le code secret du propriétaire est requis pour créer le compte.</p>')+'<button class="btn red" id="al" style="width:100%">'+(acc?"Se connecter":"Créer mon compte")+'</button><p id="ae" style="color:#ff6b6b"></p></div>';
+  $("#am").classList.add("open");
+  $("#ax").onclick=closeA;
+  $("#al").onclick=function(){
+    var u=$("#au").value.trim(),p=$("#ap").value,er=$("#ae");
+    if(!u||p.length<6){er.textContent="Nom requis et mot de passe d’au moins 6 caractères.";return}
+    if(!acc){if(p!==$("#ap2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
+      sha($("#ac").value.trim()).then(function(c){if(c!==SETUP_HASH){er.textContent="Code secret incorrect.";return}
+        sha(p).then(function(h){LS.set("sfl_admin",{u:u,h:h});isAdmin=true;panel()})})}
+    else sha(p).then(function(h){if(u===acc.u&&h===acc.h){isAdmin=true;panel()}else er.textContent="Identifiants incorrects."});
+  };
+}
+function openAuth(){isAdmin?panel():authUI()}
+$("#adm").onclick=$("#adm2").onclick=openAuth;
+function closeA(){$("#am").classList.remove("open")}
+function panel(){
+  var v=LS.get("sfl_views",{}),items=all(),tot=0;
+  items.forEach(function(x){tot+=v[x.id]||0});
+  var rows=items.slice().sort(function(a,b){return(v[b.id]||0)-(v[a.id]||0)}).map(function(x){
+    var d="";if(x.type==="serie")d=x.e.map(function(_,i){return v[x.id+":"+(i+1)]?"É"+(i+1)+": "+v[x.id+":"+(i+1)]:""}).filter(Boolean).join(" · ");
+    return"<tr><td>"+esc(x.t)+"<br><small style='color:var(--mu)'>"+d+"</small></td><td>"+(x.type==="film"?"Film":"Série")+"</td><td><b>"+(v[x.id]||0)+"</b></td><td><button class='btn' data-del='"+x.id+"'>Retirer</button></td></tr>"}).join("");
+  $("#am").innerHTML='<div class="top"><h2>Tableau de bord</h2><button class="btn" id="ao">Déconnexion</button><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel">'+
+  '<div class="stats"><div class="stat"><b>'+tot+'</b>Vues totales</div><div class="stat"><b>'+items.length+'</b>Titres</div><div class="stat"><b>'+items.filter(function(x){return x.type==="serie"}).length+'</b>Séries</div></div>'+
+  '<h3>Ajouter un film ou une série</h3><div class="row"><select id="nt"><option value="film">Film</option><option value="serie">Série</option></select><select id="ng">'+CATS.slice(3).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div>'+
+  '<input id="nn" placeholder="Titre"><div class="row"><input id="ny" type="number" placeholder="Année" value="2026"><input id="ni" placeholder="Lien de l’image (facultatif)"></div>'+
+  '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button>'+
+  '<h3>Statistiques par titre</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
+  $("#am").classList.add("open");
+  $("#ax").onclick=closeA;$("#ao").onclick=function(){isAdmin=false;closeA()};
+  $("#nadd").onclick=function(){
+    var t=$("#nn").value.trim();if(!t)return;
+    var ls=$("#nl").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+    var it={id:"c"+Date.now(),type:$("#nt").value,t:t,g:$("#ng").value,y:$("#ny").value,img:$("#ni").value.trim()};
+    if(it.type==="film")it.v=ls[0]||"";else it.e=ls.length?ls:Array(10).fill("");
+    var c=LS.get("sfl_custom",[]);c.push(it);LS.set("sfl_custom",c);draw();panel();
+  };
+  $("#am").querySelector("table").onclick=function(e){
+    var id=e.target.dataset.del;if(!id)return;
+    if(id[0]==="c")LS.set("sfl_custom",LS.get("sfl_custom",[]).filter(function(x){return x.id!==id}));
+    else{var h=LS.get("sfl_hidden",[]);h.push(id);LS.set("sfl_hidden",h)}
+    draw();panel();
+  };
+}
+chips();draw();
 </script>
-</body></html>
+</body>
+</html>
