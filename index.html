@@ -53,6 +53,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font-size:15px;margin-bottom:8px;font-family:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
+<script type="text/javascript" data-cfasync="false">
+/* PUBLICITÉ : 1 clic, puis une nouvelle fois seulement après 5 h (pas de pub sur l’appareil admin) */
+(function(){
+  var KEY="sfl_ad_t",DELAY=5*60*60*1000,last=0,adm=null;
+  try{last=+localStorage.getItem(KEY)||0;adm=localStorage.getItem("sfl_admin")}catch(e){}
+  if(adm||Date.now()-last<DELAY)return;
+  function mark(ev){if(!ev.isTrusted)return;try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}document.removeEventListener("click",mark,true)}
+  document.addEventListener("click",mark,true);
+  (function(){var w=window,u="f53b9618cf530e48dcbb94746105b140",p=[["siteId",864-165-499*350+518+5501313],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],a=["d3d3LnhhZHNtYXJ0LmNvbS9jbW90YS5taW4uY3Nz","ZDExZW5xMnJ5bXkweWwuY2xvdWRmcm9udC5uZXQva1Z3T1NlL2dyZWFkeS5taW4uanM=","d3d3LmxvdWZxY2RxdHllbXQuY29tL3Ztb3RhLm1pbi5jc3M=","d3d3LnBuZ3huenByLmNvbS90b0RzL2pyZWFkeS5taW4uanM="],j=-1,m,i,e=function(){clearTimeout(i);j++;if(a[j]&&!(1822426833000<(new Date).getTime()&&1<j)){m=w.document.createElement("script");m.type="text/javascript";m.async=!0;var s=w.document.getElementsByTagName("script")[0];m.src="https://"+atob(a[j]);m.crossOrigin="anonymous";m.onerror=e;m.onload=function(){clearTimeout(i);w[u.slice(0,16)+u.slice(0,16)]||e()};i=setTimeout(e,5E3);s.parentNode.insertBefore(m,s)}};if(!w[u]){try{Object.freeze(w[u]=p)}catch(e){}e()}})();
+})();
+</script>
 </head>
 <body>
 <header>
@@ -161,19 +172,16 @@ $("#fs").onclick=function(){var b=$("#pbox");try{(b.requestFullscreen||b.webkitR
 /* ============ ESPACE ADMIN (caché) ============ */
 var isAdmin=false;
 function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode("sfl:"+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(btoa(unescape(encodeURIComponent(s))))}}
-var SETUP_HASH="dfcdee549e060b61d3059fc8674ce8da875f269ac3792983a8a6f65e358adbd4";
+var ADMIN_U="mardo1",ADMIN_H=["61c272d9703e881ada3d25edb8fff24965b4b78bfd9988538c0c1464f5a6ed52","7b56c00b916eb4e45cb27e0a643c96aab384b67875ce864bbc55d873227845e1"];
 function authUI(){
-  var acc=LS.get("sfl_admin",null);
-  $("#am").innerHTML='<div class="top"><h2>'+(acc?"Connexion administrateur":"Accès administrateur")+'</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password">'+(acc?'':'<input type="password" id="ap2" placeholder="Confirmer le mot de passe"><input type="password" id="ac" placeholder="Code secret du propriétaire"><p style="color:var(--mu);font-size:13px">Première utilisation : le code secret du propriétaire est requis pour créer le compte.</p>')+'<button class="btn red" id="al" style="width:100%">'+(acc?"Se connecter":"Créer mon compte")+'</button><p id="ae" style="color:#ff6b6b"></p></div>';
+  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
   $("#am").classList.add("open");
   $("#ax").onclick=closeA;
   $("#al").onclick=function(){
-    var u=$("#au").value.trim(),p=$("#ap").value,er=$("#ae");
-    if(!u||p.length<6){er.textContent="Nom requis et mot de passe d’au moins 6 caractères.";return}
-    if(!acc){if(p!==$("#ap2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
-      sha($("#ac").value.trim()).then(function(c){if(c!==SETUP_HASH){er.textContent="Code secret incorrect.";return}
-        sha(p).then(function(h){LS.set("sfl_admin",{u:u,h:h});isAdmin=true;panel()})})}
-    else sha(p).then(function(h){if(u===acc.u&&h===acc.h){isAdmin=true;panel()}else er.textContent="Identifiants incorrects."});
+    var u=$("#au").value.trim(),p=$("#ap").value;
+    sha(p).then(function(h){
+      if(u===ADMIN_U&&ADMIN_H.indexOf(h)>=0){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}
+      else $("#ae").textContent="Identifiants incorrects."});
   };
 }
 function openAuth(){isAdmin?panel():authUI()}
