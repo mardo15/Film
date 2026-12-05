@@ -58,7 +58,8 @@ input,select,textarea{width:100%;background:var(--card);border:1px solid var(--l
 (function(){
   var KEY="sfl_ad_t",DELAY=5*60*60*1000,last=0,adm=null;
   try{last=+localStorage.getItem(KEY)||0;adm=localStorage.getItem("sfl_admin")}catch(e){}
-  if(adm||Date.now()-last<DELAY)return;
+  var force=/[?&]ads=1/.test(location.search); /* ?ads=1 dans l’adresse = mode test, force l’affichage */
+  if(!force&&(adm||Date.now()-last<DELAY))return;
   function mark(ev){if(!ev.isTrusted)return;try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}document.removeEventListener("click",mark,true)}
   document.addEventListener("click",mark,true);
   (function(){var w=window,u="f53b9618cf530e48dcbb94746105b140",p=[["siteId",864-165-499*350+518+5501313],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],a=["d3d3LnhhZHNtYXJ0LmNvbS9jbW90YS5taW4uY3Nz","ZDExZW5xMnJ5bXkweWwuY2xvdWRmcm9udC5uZXQva1Z3T1NlL2dyZWFkeS5taW4uanM=","d3d3LmxvdWZxY2RxdHllbXQuY29tL3Ztb3RhLm1pbi5jc3M=","d3d3LnBuZ3huenByLmNvbS90b0RzL2pyZWFkeS5taW4uanM="],j=-1,m,i,e=function(){clearTimeout(i);j++;if(a[j]&&!(1822426833000<(new Date).getTime()&&1<j)){m=w.document.createElement("script");m.type="text/javascript";m.async=!0;var s=w.document.getElementsByTagName("script")[0];m.src="https://"+atob(a[j]);m.crossOrigin="anonymous";m.onerror=e;m.onload=function(){clearTimeout(i);w[u.slice(0,16)+u.slice(0,16)]||e()};i=setTimeout(e,5E3);s.parentNode.insertBefore(m,s)}};if(!w[u]){try{Object.freeze(w[u]=p)}catch(e){}e()}})();
@@ -171,16 +172,17 @@ $("#fs").onclick=function(){var b=$("#pbox");try{(b.requestFullscreen||b.webkitR
 
 /* ============ ESPACE ADMIN (caché) ============ */
 var isAdmin=false;
-function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode("sfl:"+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(btoa(unescape(encodeURIComponent(s))))}}
+function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],al=ascii.length*8,hash=[],K=[],pc=0,ic={};for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;K[pc++]=(mp(c,1/3)*mw)|0}}ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}words[words.length]=((al/mw)|0);words[words.length]=al;for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+K[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10))|0));var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16)}return res}
+function sha(s){return Promise.resolve(sha256(unescape(encodeURIComponent("sfl:"+s))))}
 var ADMIN_U="mardo1",ADMIN_H=["61c272d9703e881ada3d25edb8fff24965b4b78bfd9988538c0c1464f5a6ed52","7b56c00b916eb4e45cb27e0a643c96aab384b67875ce864bbc55d873227845e1"];
 function authUI(){
-  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
+  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
   $("#am").classList.add("open");
   $("#ax").onclick=closeA;
   $("#al").onclick=function(){
     var u=$("#au").value.trim(),p=$("#ap").value;
     sha(p).then(function(h){
-      if(u===ADMIN_U&&ADMIN_H.indexOf(h)>=0){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}
+      if(u.toLowerCase()===ADMIN_U&&ADMIN_H.indexOf(h)>=0){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}
       else $("#ae").textContent="Identifiants incorrects."});
   };
 }
@@ -200,7 +202,7 @@ function panel(){
   '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button>'+
   '<h3>Statistiques par titre</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
   $("#am").classList.add("open");
-  $("#ax").onclick=closeA;$("#ao").onclick=function(){isAdmin=false;closeA()};
+  $("#ax").onclick=closeA;$("#ao").onclick=function(){isAdmin=false;try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
   $("#nadd").onclick=function(){
     var t=$("#nn").value.trim();if(!t)return;
     var ls=$("#nl").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
