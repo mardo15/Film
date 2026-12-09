@@ -121,7 +121,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 var BASE=[];
 FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3],img:""})});
 SERIES.forEach(function(s,i){BASE.push({id:"s"+i,type:"serie",t:s[0],g:s[1],y:s[2],e:s[3]||Array(10).fill(""),img:""})});
-function all(){var h=LS.get("sfl_hidden",[]);return BASE.concat(LS.get("sfl_custom",[])).filter(function(x){return h.indexOf(x.id)<0})}
+var REMOTE=[];
+function all(){var h=LS.get("sfl_hidden",[]),seen={};return BASE.concat(REMOTE,LS.get("sfl_custom",[])).filter(function(x){if(!x||seen[x.id]||h.indexOf(x.id)>=0)return false;seen[x.id]=1;return true})}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function imgUrl(u){u=(u||"").trim();var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w600":u}
 function bg(x){var h=hue(x.t),g="linear-gradient(160deg,hsl("+h+",60%,32%),hsl("+((h+50)%360)+",65%,12%))";if(x.img)return"background-image:linear-gradient(transparent 40%,rgba(0,0,0,.85)),url('"+esc(imgUrl(x.img))+"'),"+g;return"background-image:"+g}
@@ -201,9 +202,11 @@ function panel(){
   '<h3>Ajouter un film ou une série</h3><div class="row"><select id="nt"><option value="film">Film</option><option value="serie">Série</option></select><select id="ng">'+CATS.slice(3).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div>'+
   '<input id="nn" placeholder="Titre"><div class="row"><input id="ny" type="number" placeholder="Année" value="2026"><input id="ni" placeholder="Lien de l’image (facultatif)"></div>'+
   '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button>'+
-  '<h3>Statistiques par titre</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
+  '<h3>Publier pour tous les visiteurs</h3><p style="color:var(--mu);font-size:14px;line-height:1.5">Les titres ajoutés ici restent sur cet appareil. Pour que tout le monde les voie : cliquez sur « Générer », copiez le texte, collez-le dans un fichier <b>catalog.json</b> à la racine de votre dépôt GitHub (à côté de index.html), puis enregistrez. Cloudflare met le site à jour.</p><button class="btn" id="agen" style="width:100%;margin-bottom:8px">Générer catalog.json</button><textarea id="aout" rows="6" readonly style="display:none"></textarea><button class="btn" id="acopy" style="display:none;width:100%">Copier le texte</button><h3>Statistiques par titre</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
   $("#am").classList.add("open");
   $("#ax").onclick=closeA;$("#ao").onclick=function(){isAdmin=false;try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
+  $("#agen").onclick=function(){var h=LS.get("sfl_hidden",[]),seen={},l=[];REMOTE.concat(LS.get("sfl_custom",[])).forEach(function(x){if(x&&h.indexOf(x.id)<0&&!seen[x.id]){seen[x.id]=1;l.push(x)}});var o=$("#aout");o.value=JSON.stringify(l,null,1);o.style.display="block";$("#acopy").style.display="block";o.select()};
+  $("#acopy").onclick=function(){var o=$("#aout");o.select();try{navigator.clipboard.writeText(o.value)}catch(e){document.execCommand("copy")}this.textContent="Copié ✓"};
   $("#nadd").onclick=function(){
     var t=$("#nn").value.trim();if(!t)return;
     var ls=$("#nl").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
@@ -219,6 +222,7 @@ function panel(){
   };
 }
 chips();draw();
+try{fetch("catalog.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)){REMOTE=a;draw()}}).catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
