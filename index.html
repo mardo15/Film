@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,11,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;letter-spacing:.3px}.logo b{color:var(--ac)}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--ac)}
 .search{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 14px;font-size:15px}
 .hero{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 85% 0%,#7a0f1c 0%,#2a0a22 45%,#0b0b10 100%)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
@@ -17,7 +17,6 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .hero .kick{display:inline-block;background:var(--ac);font-size:12px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:6px;margin-bottom:14px}
 .hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,54px);line-height:1.05;max-width:700px}.hero p{margin:0 0 20px;color:#d2d2e0;max-width:540px;line-height:1.55}
 .usr{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.usr:hover{border-color:var(--ac)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1200px;margin:auto}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer}
 .chip.on{background:var(--ac);border-color:var(--ac)}
@@ -39,14 +38,13 @@ footer button{background:none;border:0;color:#3a3a4a;cursor:pointer;font-size:13
 .pbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin:0 auto;max-width:1100px}
 .pbox iframe,.pbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cover{position:absolute;top:0;right:0;width:70px;height:70px;z-index:3}
-.mcov{position:absolute;top:0;left:0;right:0;height:52px;z-index:4;background:#000;display:flex;align-items:center;padding:0 16px;color:#6f6f82;font-weight:700;font-size:14px;letter-spacing:.3px}
+.mcov{position:absolute;top:0;left:0;right:0;height:52px;z-index:4;background:#000;display:flex;align-items:center;padding:0 16px;color:#6f6f82;font-weight:700;font-size:14px}
 .noV{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);text-align:center;padding:20px}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;padding:16px;max-width:1100px;margin:auto}
 .eps .btn.on{background:var(--ac);border-color:var(--ac)}
 .info{padding:0 16px 40px;max-width:1100px;margin:auto;color:var(--mu);font-size:14px}
 @media(max-width:700px){.pbox{aspect-ratio:auto;height:min(60vh,100vw*.5625*1.6)}}
-.panel{max-width:900px;margin:auto;padding:16px 16px 60px}
-.panel h3{margin:24px 0 10px}
+.panel{max-width:900px;margin:auto;padding:16px 16px 60px}.panel h3{margin:24px 0 10px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:26px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
@@ -59,13 +57,14 @@ input,select,textarea{width:100%;background:var(--card);border:1px solid var(--l
 (function(){
   var KEY="sfl_ad_t",DELAY=5*60*60*1000,last=0,adm=null;
   try{last=+localStorage.getItem(KEY)||0;adm=localStorage.getItem("sfl_admin")}catch(e){}
-  var force=/[?&]ads=1/.test(location.search); /* ?ads=1 dans l’adresse = mode test, force l’affichage */
+  var force=/[?&]ads=1/.test(location.search);
   if(!force&&(adm||Date.now()-last<DELAY))return;
   function mark(ev){if(!ev.isTrusted)return;try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}document.removeEventListener("click",mark,true)}
   document.addEventListener("click",mark,true);
   (function(){var w=window,u="f53b9618cf530e48dcbb94746105b140",p=[["siteId",864-165-499*350+518+5501313],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],a=["d3d3LnhhZHNtYXJ0LmNvbS9jbW90YS5taW4uY3Nz","ZDExZW5xMnJ5bXkweWwuY2xvdWRmcm9udC5uZXQva1Z3T1NlL2dyZWFkeS5taW4uanM=","d3d3LmxvdWZxY2RxdHllbXQuY29tL3Ztb3RhLm1pbi5jc3M=","d3d3LnBuZ3huenByLmNvbS90b0RzL2pyZWFkeS5taW4uanM="],j=-1,m,i,e=function(){clearTimeout(i);j++;if(a[j]&&!(1822426833000<(new Date).getTime()&&1<j)){m=w.document.createElement("script");m.type="text/javascript";m.async=!0;var s=w.document.getElementsByTagName("script")[0];m.src="https://"+atob(a[j]);m.crossOrigin="anonymous";m.onerror=e;m.onload=function(){clearTimeout(i);w[u.slice(0,16)+u.slice(0,16)]||e()};i=setTimeout(e,5E3);s.parentNode.insertBefore(m,s)}};if(!w[u]){try{Object.freeze(w[u]=p)}catch(e){}e()}})();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.min.js"></script>
 </head>
 <body>
 <header>
@@ -73,135 +72,52 @@ input,select,textarea{width:100%;background:var(--card);border:1px solid var(--l
   <input class="search" id="q" placeholder="Rechercher un film ou une série…">
   <button class="usr" id="adm2" aria-label="Connexion administrateur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button>
 </header>
-<section class="hero"><svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ff3b4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b4a" stop-opacity="0"/></radialGradient></defs><circle cx="930" cy="170" r="260" fill="url(#gl)"/><polygon points="930,-20 640,420 1220,420" fill="url(#b1)"/><g transform="rotate(-12 900 200)" fill="#0b0b10" fill-opacity=".55" stroke="#fff" stroke-opacity=".18"><rect x="560" y="150" width="700" height="110" rx="6"/><g fill="#fff" fill-opacity=".2" stroke="none"><rect x="580" y="160" width="22" height="14" rx="3"/><rect x="640" y="160" width="22" height="14" rx="3"/><rect x="700" y="160" width="22" height="14" rx="3"/><rect x="760" y="160" width="22" height="14" rx="3"/><rect x="820" y="160" width="22" height="14" rx="3"/><rect x="880" y="160" width="22" height="14" rx="3"/><rect x="940" y="160" width="22" height="14" rx="3"/><rect x="1000" y="160" width="22" height="14" rx="3"/><rect x="1060" y="160" width="22" height="14" rx="3"/><rect x="1120" y="160" width="22" height="14" rx="3"/><rect x="580" y="246" width="22" height="14" rx="3"/><rect x="640" y="246" width="22" height="14" rx="3"/><rect x="700" y="246" width="22" height="14" rx="3"/><rect x="760" y="246" width="22" height="14" rx="3"/><rect x="820" y="246" width="22" height="14" rx="3"/><rect x="880" y="246" width="22" height="14" rx="3"/><rect x="940" y="246" width="22" height="14" rx="3"/><rect x="1000" y="246" width="22" height="14" rx="3"/><rect x="1060" y="246" width="22" height="14" rx="3"/><rect x="1120" y="246" width="22" height="14" rx="3"/></g></g><circle cx="930" cy="190" r="78" fill="#e50914"/><circle cx="930" cy="190" r="98" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><polygon points="907,153 907,227 971,190" fill="#fff"/></svg><div class="in"><span class="kick">STREAMING GRATUIT</span><h1>Votre cinéma, partout avec vous.</h1><p>Plus de 50 films et séries à regarder sans inscription, sur téléphone, tablette ou ordinateur.</p><button class="btn red" onclick="document.getElementById('chips').scrollIntoView({behavior:'smooth'})">▶ Découvrir le catalogue</button></div></section>
+<section class="hero"><svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="930" cy="190" r="260" fill="#ff3b4a" fill-opacity=".2"/><circle cx="930" cy="190" r="78" fill="#e50914"/><circle cx="930" cy="190" r="98" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><polygon points="907,153 907,227 971,190" fill="#fff"/></svg><div class="in"><span class="kick">STREAMING GRATUIT</span><h1>Votre cinéma, partout avec vous.</h1><p>Plus de 50 films et séries à regarder sans inscription, sur téléphone, tablette ou ordinateur.</p><button class="btn red" onclick="document.getElementById('chips').scrollIntoView({behavior:'smooth'})">▶ Découvrir le catalogue</button></div></section>
 <div class="chips" id="chips"></div>
 <main class="grid" id="grid"></main>
 <footer>© 2026 Série &amp; Films for Life — Tous droits réservés <button id="adm" aria-label="Espace réservé">•</button></footer>
 
 <div class="modal" id="pm">
   <div class="top"><h2 id="pt"></h2><button class="btn" id="fs">Plein écran</button><button class="btn red" id="pc">Fermer ✕</button></div>
-  <div class="pbox" id="pbox"></div>
-  <div class="eps" id="eps"></div>
-  <div class="info" id="pinfo"></div>
+  <div class="pbox" id="pbox"></div><div class="eps" id="eps"></div><div class="info" id="pinfo"></div>
 </div>
-
 <div class="modal" id="am"></div>
 
 <script>
-/* ============ CONFIGURATION ============ */
-/* Le compte administrateur se crée directement sur le site (icône en haut à droite). */
+/* ============ APPWRITE : CONFIGURATION (remplacez les 2 premières valeurs) ============ */
+var AW_ENDPOINT="https://nyc.cloud.appwrite.io/v1";   /* ou https://fra.cloud.appwrite.io/v1 selon votre région (voir Settings du projet) */
+var AW_PROJECT="6b1acb89002815db3451";
+var AW_DB="sfl", C_TITLES="titles", C_VIEWS="views";
 
-/* ============ CATALOGUE : MODIFIEZ ICI ============
-   FILMS  : ["Titre","Genre",Année,"LIEN VIDÉO (Drive ou Mega)","LIEN IMAGE (facultatif)"],
-   SÉRIES : ["Titre","Genre",Année,["lien ép.1","lien ép.2", … jusqu’à 10 ou plus],"LIEN IMAGE (facultatif)"],
-   Genres : Action, Drame, Comédie, Romance, Thriller, Famille.
-   Pour AJOUTER un film : copiez une ligne, collez-la à la fin de la liste (avant le ]; ), changez les valeurs.
-   Les titres sans lien vidéo affichent « bientôt disponible ». */
+/* ============ CATALOGUE ============
+   Film : ["Titre","Genre",Année,"LIEN VIDÉO","LIEN IMAGE"]   Série : ["Titre","Genre",Année,["lien ép.1","lien ép.2",…],"LIEN IMAGE"]
+   Sans lien vidéo = « bientôt disponible ». Le plus simple : ajoutez vos titres depuis le tableau de bord admin. */
 var FILMS=[
-["Les Ombres de Minuit","Thriller",2023,"",""],
-["Retour à Port-au-Prince","Drame",2022,"",""],
-["Le Dernier Rempart","Action",2024,"",""],
-["Cœurs en Fuite","Romance",2021,"",""],
-["La Valise Rouge","Comédie",2023,"",""],
-["Terre de Feu","Action",2022,"",""],
-["Un Été à Jacmel","Romance",2024,"",""],
-["Le Code Secret","Thriller",2023,"",""],
-["Frères de Sang","Drame",2020,"",""],
-["Mission Zéro","Action",2024,"",""],
-["La Maison du Lac","Famille",2021,"",""],
-["Pardon, Maman","Drame",2022,"",""],
-["Quand la Nuit Tombe","Thriller",2023,"",""],
-["Rires en Cascade","Comédie",2022,"",""],
-["Le Grand Départ","Famille",2024,"",""],
-["Sous le Soleil de Cap-Haïtien","Romance",2021,"",""],
-["Opération Tonnerre","Action",2023,"",""],
-["L’Héritage","Drame",2020,"",""],
-["Le Témoin","Thriller",2022,"",""],
-["Nos Plus Belles Années","Romance",2024,"",""],
-["La Course Folle","Comédie",2021,"",""],
-["Les Gardiens du Nord","Action",2023,"",""],
-["Le Secret de Grand-Père","Famille",2022,"",""],
-["Dernier Appel","Thriller",2024,"",""],
-["Les Chemins de l’Espoir","Drame",2021,"",""],
-["Mariage en Pagaille","Comédie",2023,"",""],
-["Horizon Perdu","Action",2022,"",""],
-["Une Promesse","Romance",2020,"",""],
-["Le Petit Héros","Famille",2024,"",""],
-["Le Verdict","Drame",2023,"",""],
-["La Traque","Thriller",2024,"",""],
-["Étoile du Matin","Romance",2023,"",""],
-["Les Rois de la Rue","Action",2022,"",""],
-["Mon Voisin Ce Héros","Comédie",2024,"",""],
-["Le Jardin Secret","Famille",2021,"",""],
-["Larmes de Jeunesse","Drame",2023,"",""],
-["Piège à Minuit","Thriller",2022,"",""],
-["Amour sans Frontières","Romance",2024,"",""],
-["Le Convoi","Action",2021,"",""],
-["Vacances Explosives","Comédie",2023,"",""],
-["L’Île aux Enfants","Famille",2022,"",""],
-["Ce Qui Reste de Nous","Drame",2024,"",""],
-["Fausse Piste","Thriller",2021,"",""],
-["Le Bal des Cœurs","Romance",2022,"",""],
-["Force Spéciale","Action",2024,"",""],
-["Papa Fait des Siennes","Comédie",2022,"",""],
-["Le Trésor de la Montagne","Famille",2023,"",""],
-["Les Liens du Sang","Drame",2021,"",""],
-["Dans l’Ombre","Thriller",2024,"",""],
-["Rendez-vous à Paris","Romance",2023,"",""],
-["Dernier Combat","Action",2020,"",""],
-["La Grande Surprise","Comédie",2024,"",""],
-["Les Aventuriers du Sud","Famille",2022,"",""],
-["Toute une Vie","Drame",2023,"",""],
-["Le Faux Coupable","Thriller",2021,"",""],
-["Un Amour de Vacances","Romance",2022,"",""],
-["Contre-Attaque","Action",2023,"",""],
-["Le Roi de la Fête","Comédie",2021,"",""],
-["Le Chant des Oiseaux","Famille",2024,"",""],
-["Au Bout du Chemin","Drame",2022,"",""],
-["Le Dossier Noir","Thriller",2023,"",""],
-["Coup de Foudre à Pétion-Ville","Romance",2024,"",""],
+["Les Ombres de Minuit","Thriller",2023],["Retour à Port-au-Prince","Drame",2022],["Le Dernier Rempart","Action",2024],["Cœurs en Fuite","Romance",2021],["La Valise Rouge","Comédie",2023],["Terre de Feu","Action",2022],["Un Été à Jacmel","Romance",2024],["Le Code Secret","Thriller",2023],["Frères de Sang","Drame",2020],["Mission Zéro","Action",2024],
+["La Maison du Lac","Famille",2021],["Pardon, Maman","Drame",2022],["Quand la Nuit Tombe","Thriller",2023],["Rires en Cascade","Comédie",2022],["Le Grand Départ","Famille",2024],["Sous le Soleil de Cap-Haïtien","Romance",2021],["Opération Tonnerre","Action",2023],["L’Héritage","Drame",2020],["Le Témoin","Thriller",2022],["Nos Plus Belles Années","Romance",2024],
+["La Course Folle","Comédie",2021],["Les Gardiens du Nord","Action",2023],["Le Secret de Grand-Père","Famille",2022],["Dernier Appel","Thriller",2024],["Les Chemins de l’Espoir","Drame",2021],["Mariage en Pagaille","Comédie",2023],["Horizon Perdu","Action",2022],["Une Promesse","Romance",2020],["Le Petit Héros","Famille",2024],["Le Verdict","Drame",2023],
+["La Traque","Thriller",2024],["Étoile du Matin","Romance",2023],["Les Rois de la Rue","Action",2022],["Mon Voisin Ce Héros","Comédie",2024],["Le Jardin Secret","Famille",2021],["Larmes de Jeunesse","Drame",2023],["Piège à Minuit","Thriller",2022],["Amour sans Frontières","Romance",2024],["Le Convoi","Action",2021],["Vacances Explosives","Comédie",2023],
+["L’Île aux Enfants","Famille",2022],["Ce Qui Reste de Nous","Drame",2024],["Fausse Piste","Thriller",2021],["Le Bal des Cœurs","Romance",2022],["Force Spéciale","Action",2024],["Papa Fait des Siennes","Comédie",2022],["Le Trésor de la Montagne","Famille",2023],["Les Liens du Sang","Drame",2021],["Dans l’Ombre","Thriller",2024],["Rendez-vous à Paris","Romance",2023],
+["Dernier Combat","Action",2020],["La Grande Surprise","Comédie",2024],["Les Aventuriers du Sud","Famille",2022],["Toute une Vie","Drame",2023],["Le Faux Coupable","Thriller",2021],["Un Amour de Vacances","Romance",2022],["Contre-Attaque","Action",2023],["Le Roi de la Fête","Comédie",2021],["Le Chant des Oiseaux","Famille",2024],["Au Bout du Chemin","Drame",2022],
+["Le Dossier Noir","Thriller",2023],["Coup de Foudre à Pétion-Ville","Romance",2024]
 ];
 var SERIES=[
-["Les Frères Delmas","Drame",2024,["","","","","","","","","",""],""],
-["Capitale","Thriller",2023,["","","","","","","","","",""],""],
-["Amour et Destin","Romance",2024,["","","","","","","","","",""],""],
-["La Brigade","Action",2023,["","","","","","","","","",""],""],
-["Vie de Quartier","Comédie",2022,["","","","","","","","","",""],""],
-["Le Clan","Thriller",2024,["","","","","","","","","",""],""],
-["Les Héritiers","Drame",2023,["","","","","","","","","",""],""],
-["Rue des Rêves","Romance",2022,["","","","","","","","","",""],""],
-["Zone Rouge","Action",2024,["","","","","","","","","",""],""],
-["La Famille Pierre","Famille",2023,["","","","","","","","","",""],""],
-["Nuits Blanches","Thriller",2022,["","","","","","","","","",""],""],
-["Secrets de Famille","Drame",2024,["","","","","","","","","",""],""],
-["Les Colocs","Comédie",2023,["","","","","","","","","",""],""],
-["Cœur de Lion","Action",2022,["","","","","","","","","",""],""],
-["Passion Tropicale","Romance",2024,["","","","","","","","","",""],""],
-["Le Réseau","Thriller",2023,["","","","","","","","","",""],""],
-["Au Fil des Jours","Drame",2022,["","","","","","","","","",""],""],
-["Grandir Ensemble","Famille",2024,["","","","","","","","","",""],""],
-["Alerte Maximum","Action",2023,["","","","","","","","","",""],""],
-["Le Bon Voisin","Comédie",2022,["","","","","","","","","",""],""],
+["Les Frères Delmas","Drame",2024],["Capitale","Thriller",2023],["Amour et Destin","Romance",2024],["La Brigade","Action",2023],["Vie de Quartier","Comédie",2022],["Le Clan","Thriller",2024],["Les Héritiers","Drame",2023],["Rue des Rêves","Romance",2022],["Zone Rouge","Action",2024],["La Famille Pierre","Famille",2023],
+["Nuits Blanches","Thriller",2022],["Secrets de Famille","Drame",2024],["Les Colocs","Comédie",2023],["Cœur de Lion","Action",2022],["Passion Tropicale","Romance",2024],["Le Réseau","Thriller",2023],["Au Fil des Jours","Drame",2022],["Grandir Ensemble","Famille",2024],["Alerte Maximum","Action",2023],["Le Bon Voisin","Comédie",2022]
 ];
-
-/* ============ SUPABASE (catalogue partagé, vues, compte admin) ============
-   Collez ici l’URL du projet et la clé publique (anon / publishable). Laissez vide = mode local sans Supabase. */
-var SB_URL="https://acywmkueijudecjkrunq.supabase.co";
-var SB_KEY="sb_publishable_2u0Tq5bdfJGaoPkCat-1Rg_vSAvSPNJ";
 
 /* ============ OUTILS ============ */
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var BASE=[];
-FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3],img:f[4]||""})});
+FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3]||"",img:f[4]||""})});
 SERIES.forEach(function(s,i){BASE.push({id:"s"+i,type:"serie",t:s[0],g:s[1],y:s[2],e:s[3]&&s[3].length?s[3]:Array(10).fill(""),img:s[4]||""})});
-var REMOTE=[],BID={};
-BASE.forEach(function(b){BID[b.id]=1});
-function all(){var h=LS.get("sfl_hidden",[]),ov={},ex=[],seen={};
+var REMOTE=[],BID={};BASE.forEach(function(b){BID[b.id]=1});
+function all(){var ov={},ex=[],seen={};
   REMOTE.forEach(function(r){if(BID[r.id])ov[r.id]=r;else if(!r.hidden&&r.data)ex.push(r.data)});
-  var l=BASE.map(function(b){var r=ov[b.id];return r?(r.hidden?null:r.data):b}).concat(ex,LS.get("sfl_custom",[]));
-  return l.filter(function(x){if(!x||seen[x.id]||h.indexOf(x.id)>=0)return false;seen[x.id]=1;return true})}
+  var l=BASE.map(function(b){var r=ov[b.id];return r?(r.hidden?null:r.data):b}).concat(ex);
+  return l.filter(function(x){if(!x||seen[x.id])return false;seen[x.id]=1;return true})}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function imgUrl(u){u=(u||"").trim();var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w600":u}
 function bg(x){var h=hue(x.t),g="linear-gradient(160deg,hsl("+h+",60%,32%),hsl("+((h+50)%360)+",65%,12%))";if(x.img)return"background-image:linear-gradient(transparent 40%,rgba(0,0,0,.85)),url('"+esc(imgUrl(x.img))+"'),"+g;return"background-image:"+g}
@@ -214,6 +130,31 @@ function embed(u){
   if(/\.(mp4|webm|m3u8)(\?|$)/i.test(u))return{k:"v",s:u};
   return{k:"f",s:u};
 }
+/* ============ APPWRITE ============ */
+var AW=null,account=null,db=null,Q=null,ID=null;
+try{
+  var A=window.Appwrite;
+  var client=new A.Client().setEndpoint(AW_ENDPOINT).setProject(AW_PROJECT);
+  account=new A.Account(client);db=new A.Databases(client);Q=A.Query;ID=A.ID;AW=true;
+}catch(e){AW=false;console.error("Appwrite SDK non chargé",e)}
+function isId(x){return AW&&AW_PROJECT&&AW_PROJECT.indexOf("COLLEZ")<0}
+var CFG=function(){return AW&&AW_PROJECT.indexOf("COLLEZ")<0};
+function listAll(col,queries){var out=[];function pg(cur){var q=queries.concat([Q.limit(100)]);if(cur)q.push(Q.cursorAfter(cur));
+  return db.listDocuments(AW_DB,col,q).then(function(r){out=out.concat(r.documents);return r.documents.length===100?pg(r.documents[99].$id):out})}return pg(null)}
+function loadTitles(){if(!CFG())return Promise.resolve();
+  return listAll(C_TITLES,[]).then(function(l){REMOTE=l.map(function(d){var o=null;try{o=JSON.parse(d.data)}catch(e){}return{id:d.$id,data:o,hidden:!!d.hidden}});draw()}).catch(function(e){console.error("titles",e)})}
+function saveTitle(it,hid){var body={data:JSON.stringify(it),hidden:!!hid};
+  return db.updateDocument(AW_DB,C_TITLES,it.id,body).catch(function(e){if(e&&e.code===404)return db.createDocument(AW_DB,C_TITLES,it.id,body);throw e})}
+function delTitle(id){return db.deleteDocument(AW_DB,C_TITLES,id)}
+function setRemote(row){var i=-1;REMOTE.forEach(function(r,k){if(r.id===row.id)i=k});if(i>=0)REMOTE[i]=row;else REMOTE.push(row)}
+var isAdmin=false;
+function addView(id,ep){
+  if(isAdmin||LS.get("sfl_admin",null)||!CFG())return;
+  function s(k){try{db.createDocument(AW_DB,C_VIEWS,ID.unique(),{key:k}).catch(function(){})}catch(e){}}
+  s(id);if(ep)s(id+":"+ep)}
+function getViews(){if(!CFG())return Promise.resolve({});
+  return listAll(C_VIEWS,[Q.select(["key"])]).then(function(l){var m={};l.forEach(function(d){m[d.key]=(m[d.key]||0)+1});return m}).catch(function(){return{}})}
+function errMsg(e){return e&&e.message?e.message:"Erreur inconnue"}
 /* ============ CATALOGUE AFFICHÉ ============ */
 var cat="Tout",query="";
 var CATS=["Tout","Films","Séries","Action","Drame","Comédie","Romance","Thriller","Famille"];
@@ -225,24 +166,11 @@ function draw(){
     var ok=cat==="Tout"||(cat==="Films"&&x.type==="film")||(cat==="Séries"&&x.type==="serie")||x.g===cat;
     return ok&&x.t.toLowerCase().indexOf(query)>=0});
   $("#grid").innerHTML=l.length?l.map(function(x){
-    return'<div class="card" data-id="'+x.id+'"><div class="poster" style="'+bg(x)+'"><div class="tag">'+(x.type==="film"?"Film":"Série · "+x.e.length+" ép.")+'</div><span>'+esc(x.t)+'</span></div><div class="meta"><b>'+esc(x.t)+'</b>'+esc(x.g)+' · '+esc(x.y)+'</div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">Aucun résultat.</div>';
+    return'<div class="card" data-id="'+esc(x.id)+'"><div class="poster" style="'+bg(x)+'"><div class="tag">'+(x.type==="film"?"Film":"Série · "+x.e.length+" ép.")+'</div><span>'+esc(x.t)+'</span></div><div class="meta"><b>'+esc(x.t)+'</b>'+esc(x.g)+' · '+esc(x.y)+'</div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">Aucun résultat.</div>';
 }
 $("#grid").onclick=function(e){var c=e.target.closest(".card");if(c)openItem(c.dataset.id)};
-
 /* ============ LECTEUR ============ */
 var cur=null;
-var SB=!!(SB_URL&&SB_KEY);
-function sbH(tok,ex){var h={apikey:SB_KEY,"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;for(var k in ex||{})h[k]=ex[k];return h}
-function sbTok(){return LS.get("sfl_tok",null)}
-function sbRefresh(){var t=sbTok();if(!t||!t.r)return Promise.resolve(false);return fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbH(),body:JSON.stringify({refresh_token:t.r})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.access_token)return false;LS.set("sfl_tok",{a:d.access_token,r:d.refresh_token});return true}).catch(function(){return false})}
-function sbF(path,opt,adm){opt=opt||{};var ex=opt.headers,t=adm?sbTok():null;function go(tok){var o={method:opt.method,body:opt.body};o.headers=sbH(tok,ex);return fetch(SB_URL+path,o)}return go(t&&t.a).then(function(r){if(r.status===401&&adm&&t&&t.r)return sbRefresh().then(function(ok){return ok?go(sbTok().a):r});return r})}
-function sbLogin(email,pw){return fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbH(),body:JSON.stringify({email:email,password:pw})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.access_token)return false;LS.set("sfl_tok",{a:d.access_token,r:d.refresh_token});return true}).catch(function(){return false})}
-function sbList(tb,sel,adm){var out=[];function pg(o){return sbF("/rest/v1/"+tb+"?select="+sel+"&order=id&limit=1000&offset="+o,{},adm).then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))return out;out=out.concat(a);return a.length===1000?pg(o+1000):out})}return pg(0)}
-function sbSave(it,hid){return sbF("/rest/v1/titles",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{id:it.id,data:it,hidden:!!hid}])},true)}
-function sbDel(id){return sbF("/rest/v1/titles?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}},true)}
-function sbInc(key){if(!SB||isAdmin||LS.get("sfl_admin",null))return;try{fetch(SB_URL+"/rest/v1/rpc/add_view",{method:"POST",headers:sbH(),body:JSON.stringify({p_id:key})}).catch(function(){})}catch(e){}}
-function getViews(){var loc=LS.get("sfl_views",{});if(!SB)return Promise.resolve(loc);return sbList("views","id,n",false).then(function(l){var m={};l.forEach(function(d){m[d.id]=+d.n||0});return m}).catch(function(){return loc})}
-function addView(id,ep){var v=LS.get("sfl_views",{});v[id]=(v[id]||0)+1;if(ep)v[id+":"+ep]=(v[id+":"+ep]||0)+1;LS.set("sfl_views",v);sbInc(id);if(ep)sbInc(id+":"+ep)}
 function openItem(id){
   cur=all().filter(function(x){return x.id===id})[0];if(!cur)return;
   $("#pt").textContent=cur.t;$("#pm").classList.add("open");document.body.style.overflow="hidden";
@@ -260,45 +188,45 @@ function play(u,n){
 $("#eps").onclick=function(e){var n=e.target.dataset.n;if(n)play(cur.e[n-1],+n)};
 $("#pc").onclick=function(){$("#pbox").innerHTML="";$("#pm").classList.remove("open");document.body.style.overflow=""};
 $("#fs").onclick=function(){var b=$("#pbox");try{(b.requestFullscreen||b.webkitRequestFullscreen).call(b);if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}};
-
-/* ============ ESPACE ADMIN (caché) ============ */
-var isAdmin=false;
-function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],al=ascii.length*8,hash=[],K=[],pc=0,ic={};for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;K[pc++]=(mp(c,1/3)*mw)|0}}ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}words[words.length]=((al/mw)|0);words[words.length]=al;for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+K[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10))|0));var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16)}return res}
-function sha(s){return Promise.resolve(sha256(unescape(encodeURIComponent("sfl:"+s))))}
-var ADMIN_U="mardo1",ADMIN_H=["61c272d9703e881ada3d25edb8fff24965b4b78bfd9988538c0c1464f5a6ed52","7b56c00b916eb4e45cb27e0a643c96aab384b67875ce864bbc55d873227845e1"];
-function authUI(){
-  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="'+(SB?"E-mail":"Nom d’utilisateur")+'" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
-  $("#am").classList.add("open");
-  $("#ax").onclick=closeA;
+/* ============ ESPACE ADMIN ============ */
+function closeA(){$("#am").classList.remove("open")}
+function authUI(msg){
+  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" type="email" placeholder="E-mail" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b">'+esc(msg||"")+'</p></div>';
+  $("#am").classList.add("open");$("#ax").onclick=closeA;
   $("#al").onclick=function(){
-    var u=$("#au").value.trim(),p=$("#ap").value;
-    if(SB){sbLogin(u,p).then(function(ok){if(ok){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}else $("#ae").textContent="Identifiants incorrects ou connexion impossible."});return}
-    sha(p).then(function(h){
-      if(u.toLowerCase()===ADMIN_U&&ADMIN_H.indexOf(h)>=0){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}
-      else $("#ae").textContent="Identifiants incorrects."});
+    if(!CFG()){$("#ae").textContent="Appwrite n’est pas configuré (AW_PROJECT).";return}
+    var u=$("#au").value.trim(),p=$("#ap").value;$("#ae").textContent="Connexion…";
+    var mk=account.createEmailPasswordSession||account.createEmailSession;
+    account.deleteSession("current").catch(function(){}).then(function(){return mk.call(account,u,p)})
+    .then(function(){return account.get()})
+    .then(function(me){
+      if((me.labels||[]).indexOf("admin")<0){account.deleteSession("current").catch(function(){});throw{message:"Ce compte n’a pas le label « admin »."}}
+      isAdmin=true;LS.set("sfl_admin",{u:me.email});panel()})
+    .catch(function(e){$("#ae").textContent="Échec : "+errMsg(e)});
   };
 }
-function openAuth(){if(isAdmin)return panel();if(SB&&sbTok()){sbF("/auth/v1/user",{},true).then(function(r){if(r.ok){isAdmin=true;LS.set("sfl_admin",{u:"admin"});panel()}else authUI()}).catch(authUI);return}authUI()}
+function openAuth(){
+  if(isAdmin)return panel();
+  if(!CFG())return authUI();
+  account.get().then(function(me){if((me.labels||[]).indexOf("admin")>=0){isAdmin=true;LS.set("sfl_admin",{u:me.email});panel()}else authUI()}).catch(function(){authUI()});
+}
 $("#adm").onclick=$("#adm2").onclick=openAuth;
-function closeA(){$("#am").classList.remove("open")}
 var editId=null;
-function setRemote(row){var i=-1;REMOTE.forEach(function(r,k){if(r.id===row.id)i=k});if(i>=0)REMOTE[i]=row;else REMOTE.push(row)}
 function panel(){getViews().then(panelR)}
 function panelR(v){
   var items=all(),tot=0;editId=null;
   items.forEach(function(x){tot+=v[x.id]||0});
   var rows=items.slice().sort(function(a,b){return(v[b.id]||0)-(v[a.id]||0)}).map(function(x){
     var d="";if(x.type==="serie")d=x.e.map(function(_,i){return v[x.id+":"+(i+1)]?"É"+(i+1)+": "+v[x.id+":"+(i+1)]:""}).filter(Boolean).join(" · ");
-    return"<tr><td>"+esc(x.t)+"<br><small style='color:var(--mu)'>"+d+"</small></td><td>"+(x.type==="film"?"Film":"Série")+"</td><td><b>"+(v[x.id]||0)+"</b></td><td style='white-space:nowrap'>"+((SB||x.id[0]==="c")?"<button class='btn' data-edit='"+x.id+"'>Modifier</button> ":"")+"<button class='btn' data-del='"+x.id+"'>Retirer</button></td></tr>"}).join("");
+    return"<tr><td>"+esc(x.t)+"<br><small style='color:var(--mu)'>"+d+"</small></td><td>"+(x.type==="film"?"Film":"Série")+"</td><td><b>"+(v[x.id]||0)+"</b></td><td style='white-space:nowrap'><button class='btn' data-edit='"+esc(x.id)+"'>Modifier</button> <button class='btn' data-del='"+esc(x.id)+"'>Retirer</button></td></tr>"}).join("");
   $("#am").innerHTML='<div class="top"><h2>Tableau de bord</h2><button class="btn" id="ao">Déconnexion</button><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel">'+
   '<div class="stats"><div class="stat"><b>'+tot+'</b>Vues totales</div><div class="stat"><b>'+items.length+'</b>Titres</div><div class="stat"><b>'+items.filter(function(x){return x.type==="serie"}).length+'</b>Séries</div></div>'+
   '<h3 id="nh">Ajouter un film ou une série</h3><div class="row"><select id="nt"><option value="film">Film</option><option value="serie">Série</option></select><select id="ng">'+CATS.slice(3).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div>'+
   '<input id="nn" placeholder="Titre"><div class="row"><input id="ny" type="number" placeholder="Année" value="2026"><input id="ni" placeholder="Lien de l’image (facultatif)"></div>'+
   '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button><button class="btn" id="ncancel" style="width:100%;margin-top:8px;display:none">Annuler la modification</button><p id="amsg" style="color:#ff6b6b"></p>'+
-  '<h3>Statistiques et gestion des titres</h3>'+(SB?'':'<p style="color:var(--mu);font-size:13px">Mode local : statistiques et ajouts visibles sur cet appareil seulement. Configurez Supabase pour les partager avec tous les visiteurs.</p>')+'<div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
-  $("#am").classList.add("open");
-  $("#ax").onclick=closeA;
-  $("#ao").onclick=function(){isAdmin=false;LS.set("sfl_tok",null);try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
+  '<h3>Statistiques et gestion des titres</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
+  $("#am").classList.add("open");$("#ax").onclick=closeA;
+  $("#ao").onclick=function(){account.deleteSession("current").catch(function(){});isAdmin=false;try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
   function resetForm(){editId=null;$("#nh").textContent="Ajouter un film ou une série";$("#nadd").textContent="Ajouter au site";$("#ncancel").style.display="none";$("#nt").disabled=false;$("#nn").value="";$("#ni").value="";$("#nl").value="";$("#ny").value="2026"}
   $("#ncancel").onclick=resetForm;
   $("#nadd").onclick=function(){
@@ -306,8 +234,8 @@ function panelR(v){
     var ls=$("#nl").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
     var it={id:editId||"c"+Date.now(),type:$("#nt").value,t:t,g:$("#ng").value,y:$("#ny").value,img:$("#ni").value.trim()};
     if(it.type==="film")it.v=ls[0]||"";else it.e=ls.length?ls:Array(10).fill("");
-    if(SB){sbSave(it,false).then(function(r){if(!r.ok)throw 0;setRemote({id:it.id,data:it,hidden:false});draw();panel()}).catch(function(){$("#amsg").textContent="Échec de l’enregistrement : vérifiez la configuration Supabase et que vous êtes bien connecté."});return}
-    var c=LS.get("sfl_custom",[]),k=-1;c.forEach(function(x,i){if(x.id===it.id)k=i});if(k>=0)c[k]=it;else c.push(it);LS.set("sfl_custom",c);draw();panel();
+    $("#amsg").textContent="Enregistrement…";
+    saveTitle(it,false).then(function(){setRemote({id:it.id,data:it,hidden:false});draw();panel()}).catch(function(e){$("#amsg").textContent="Échec de l’enregistrement : "+errMsg(e)});
   };
   $("#am").querySelector("table").onclick=function(e){
     var b=e.target,ed=b.dataset.edit,id=b.dataset.del;
@@ -317,16 +245,12 @@ function panelR(v){
       $("#nl").value=x.type==="film"?(x.v||""):(x.e||[]).join("\n");$("#nh").scrollIntoView({behavior:"smooth"});return}
     if(!id)return;
     if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return}
-    if(SB){var it=all().filter(function(z){return z.id===id})[0];
-      var pr=BID[id]?sbSave(it,true):sbDel(id);
-      pr.then(function(r){if(!r.ok)throw 0;if(BID[id])setRemote({id:id,data:it,hidden:true});else REMOTE=REMOTE.filter(function(z){return z.id!==id});draw();panel()}).catch(function(){$("#amsg").textContent="Échec de la suppression."});return}
-    if(id[0]==="c")LS.set("sfl_custom",LS.get("sfl_custom",[]).filter(function(x){return x.id!==id}));
-    else{var h=LS.get("sfl_hidden",[]);h.push(id);LS.set("sfl_hidden",h)}
-    draw();panel();
+    var it=all().filter(function(z){return z.id===id})[0];
+    var pr=BID[id]?saveTitle(it,true):delTitle(id);
+    pr.then(function(){if(BID[id])setRemote({id:id,data:it,hidden:true});else REMOTE=REMOTE.filter(function(z){return z.id!==id});draw();panel()}).catch(function(e){$("#amsg").textContent="Échec de la suppression : "+errMsg(e)});
   };
 }
-chips();draw();
-if(SB)sbList("titles","id,data,hidden",false).then(function(l){REMOTE=l;draw()}).catch(function(){});
+chips();draw();loadTitles();
 </script>
 </body>
 </html>
