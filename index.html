@@ -91,38 +91,117 @@ input,select,textarea{width:100%;background:var(--card);border:1px solid var(--l
 /* ============ CONFIGURATION ============ */
 /* Le compte administrateur se crée directement sur le site (icône en haut à droite). */
 
-/* ============ CATALOGUE (modifiable ici) ============
-   Films   : ["Titre","Genre",Année,"LIEN Google Drive ou Mega"]
-   Séries  : ["Titre","Genre",Année,["lien ép.1","lien ép.2", … 10 liens]]  */
+/* ============ CATALOGUE : MODIFIEZ ICI ============
+   FILMS  : ["Titre","Genre",Année,"LIEN VIDÉO (Drive ou Mega)","LIEN IMAGE (facultatif)"],
+   SÉRIES : ["Titre","Genre",Année,["lien ép.1","lien ép.2", … jusqu’à 10 ou plus],"LIEN IMAGE (facultatif)"],
+   Genres : Action, Drame, Comédie, Romance, Thriller, Famille.
+   Pour AJOUTER un film : copiez une ligne, collez-la à la fin de la liste (avant le ]; ), changez les valeurs.
+   Les titres sans lien vidéo affichent « bientôt disponible ». */
 var FILMS=[
-["Les Ombres de Minuit","Thriller",2023,""],["Retour à Port-au-Prince","Drame",2022,""],["Le Dernier Rempart","Action",2024,""],
-["Cœurs en Fuite","Romance",2021,""],["La Valise Rouge","Comédie",2023,""],["Terre de Feu","Action",2022,""],
-["Un Été à Jacmel","Romance",2024,""],["Le Code Secret","Thriller",2023,""],["Frères de Sang","Drame",2020,""],
-["Mission Zéro","Action",2024,""],["La Maison du Lac","Famille",2021,""],["Pardon, Maman","Drame",2022,""],
-["Quand la Nuit Tombe","Thriller",2023,""],["Rires en Cascade","Comédie",2022,""],["Le Grand Départ","Famille",2024,""],
-["Sous le Soleil de Cap-Haïtien","Romance",2021,""],["Opération Tonnerre","Action",2023,""],["L’Héritage","Drame",2020,""],
-["Le Témoin","Thriller",2022,""],["Nos Plus Belles Années","Romance",2024,""],["La Course Folle","Comédie",2021,""],
-["Les Gardiens du Nord","Action",2023,""],["Le Secret de Grand-Père","Famille",2022,""],["Dernier Appel","Thriller",2024,""],
-["Les Chemins de l’Espoir","Drame",2021,""],["Mariage en Pagaille","Comédie",2023,""],["Horizon Perdu","Action",2022,""],
-["Une Promesse","Romance",2020,""],["Le Petit Héros","Famille",2024,""],["Le Verdict","Drame",2023,""]
+["Les Ombres de Minuit","Thriller",2023,"",""],
+["Retour à Port-au-Prince","Drame",2022,"",""],
+["Le Dernier Rempart","Action",2024,"",""],
+["Cœurs en Fuite","Romance",2021,"",""],
+["La Valise Rouge","Comédie",2023,"",""],
+["Terre de Feu","Action",2022,"",""],
+["Un Été à Jacmel","Romance",2024,"",""],
+["Le Code Secret","Thriller",2023,"",""],
+["Frères de Sang","Drame",2020,"",""],
+["Mission Zéro","Action",2024,"",""],
+["La Maison du Lac","Famille",2021,"",""],
+["Pardon, Maman","Drame",2022,"",""],
+["Quand la Nuit Tombe","Thriller",2023,"",""],
+["Rires en Cascade","Comédie",2022,"",""],
+["Le Grand Départ","Famille",2024,"",""],
+["Sous le Soleil de Cap-Haïtien","Romance",2021,"",""],
+["Opération Tonnerre","Action",2023,"",""],
+["L’Héritage","Drame",2020,"",""],
+["Le Témoin","Thriller",2022,"",""],
+["Nos Plus Belles Années","Romance",2024,"",""],
+["La Course Folle","Comédie",2021,"",""],
+["Les Gardiens du Nord","Action",2023,"",""],
+["Le Secret de Grand-Père","Famille",2022,"",""],
+["Dernier Appel","Thriller",2024,"",""],
+["Les Chemins de l’Espoir","Drame",2021,"",""],
+["Mariage en Pagaille","Comédie",2023,"",""],
+["Horizon Perdu","Action",2022,"",""],
+["Une Promesse","Romance",2020,"",""],
+["Le Petit Héros","Famille",2024,"",""],
+["Le Verdict","Drame",2023,"",""],
+["La Traque","Thriller",2024,"",""],
+["Étoile du Matin","Romance",2023,"",""],
+["Les Rois de la Rue","Action",2022,"",""],
+["Mon Voisin Ce Héros","Comédie",2024,"",""],
+["Le Jardin Secret","Famille",2021,"",""],
+["Larmes de Jeunesse","Drame",2023,"",""],
+["Piège à Minuit","Thriller",2022,"",""],
+["Amour sans Frontières","Romance",2024,"",""],
+["Le Convoi","Action",2021,"",""],
+["Vacances Explosives","Comédie",2023,"",""],
+["L’Île aux Enfants","Famille",2022,"",""],
+["Ce Qui Reste de Nous","Drame",2024,"",""],
+["Fausse Piste","Thriller",2021,"",""],
+["Le Bal des Cœurs","Romance",2022,"",""],
+["Force Spéciale","Action",2024,"",""],
+["Papa Fait des Siennes","Comédie",2022,"",""],
+["Le Trésor de la Montagne","Famille",2023,"",""],
+["Les Liens du Sang","Drame",2021,"",""],
+["Dans l’Ombre","Thriller",2024,"",""],
+["Rendez-vous à Paris","Romance",2023,"",""],
+["Dernier Combat","Action",2020,"",""],
+["La Grande Surprise","Comédie",2024,"",""],
+["Les Aventuriers du Sud","Famille",2022,"",""],
+["Toute une Vie","Drame",2023,"",""],
+["Le Faux Coupable","Thriller",2021,"",""],
+["Un Amour de Vacances","Romance",2022,"",""],
+["Contre-Attaque","Action",2023,"",""],
+["Le Roi de la Fête","Comédie",2021,"",""],
+["Le Chant des Oiseaux","Famille",2024,"",""],
+["Au Bout du Chemin","Drame",2022,"",""],
+["Le Dossier Noir","Thriller",2023,"",""],
+["Coup de Foudre à Pétion-Ville","Romance",2024,"",""],
 ];
 var SERIES=[
-["Les Frères Delmas","Drame",2024],["Capitale","Thriller",2023],["Amour et Destin","Romance",2024],["La Brigade","Action",2023],
-["Vie de Quartier","Comédie",2022],["Le Clan","Thriller",2024],["Les Héritiers","Drame",2023],["Rue des Rêves","Romance",2022],
-["Zone Rouge","Action",2024],["La Famille Pierre","Famille",2023],["Nuits Blanches","Thriller",2022],["Secrets de Famille","Drame",2024],
-["Les Colocs","Comédie",2023],["Cœur de Lion","Action",2022],["Passion Tropicale","Romance",2024],["Le Réseau","Thriller",2023],
-["Au Fil des Jours","Drame",2022],["Grandir Ensemble","Famille",2024],["Alerte Maximum","Action",2023],["Le Bon Voisin","Comédie",2022]
+["Les Frères Delmas","Drame",2024,["","","","","","","","","",""],""],
+["Capitale","Thriller",2023,["","","","","","","","","",""],""],
+["Amour et Destin","Romance",2024,["","","","","","","","","",""],""],
+["La Brigade","Action",2023,["","","","","","","","","",""],""],
+["Vie de Quartier","Comédie",2022,["","","","","","","","","",""],""],
+["Le Clan","Thriller",2024,["","","","","","","","","",""],""],
+["Les Héritiers","Drame",2023,["","","","","","","","","",""],""],
+["Rue des Rêves","Romance",2022,["","","","","","","","","",""],""],
+["Zone Rouge","Action",2024,["","","","","","","","","",""],""],
+["La Famille Pierre","Famille",2023,["","","","","","","","","",""],""],
+["Nuits Blanches","Thriller",2022,["","","","","","","","","",""],""],
+["Secrets de Famille","Drame",2024,["","","","","","","","","",""],""],
+["Les Colocs","Comédie",2023,["","","","","","","","","",""],""],
+["Cœur de Lion","Action",2022,["","","","","","","","","",""],""],
+["Passion Tropicale","Romance",2024,["","","","","","","","","",""],""],
+["Le Réseau","Thriller",2023,["","","","","","","","","",""],""],
+["Au Fil des Jours","Drame",2022,["","","","","","","","","",""],""],
+["Grandir Ensemble","Famille",2024,["","","","","","","","","",""],""],
+["Alerte Maximum","Action",2023,["","","","","","","","","",""],""],
+["Le Bon Voisin","Comédie",2022,["","","","","","","","","",""],""],
 ];
+
+/* ============ SUPABASE (catalogue partagé, vues, compte admin) ============
+   Collez ici l’URL du projet et la clé publique (anon / publishable). Laissez vide = mode local sans Supabase. */
+var SB_URL="https://acywmkueijudecjkrunq.supabase.co";
+var SB_KEY="sb_publishable_2u0Tq5bdfJGaoPkCat-1Rg_vSAvSPNJ";
 
 /* ============ OUTILS ============ */
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var BASE=[];
-FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3],img:""})});
-SERIES.forEach(function(s,i){BASE.push({id:"s"+i,type:"serie",t:s[0],g:s[1],y:s[2],e:s[3]||Array(10).fill(""),img:""})});
-var REMOTE=[];
-function all(){var h=LS.get("sfl_hidden",[]),seen={};return BASE.concat(REMOTE,LS.get("sfl_custom",[])).filter(function(x){if(!x||seen[x.id]||h.indexOf(x.id)>=0)return false;seen[x.id]=1;return true})}
+FILMS.forEach(function(f,i){BASE.push({id:"f"+i,type:"film",t:f[0],g:f[1],y:f[2],v:f[3],img:f[4]||""})});
+SERIES.forEach(function(s,i){BASE.push({id:"s"+i,type:"serie",t:s[0],g:s[1],y:s[2],e:s[3]&&s[3].length?s[3]:Array(10).fill(""),img:s[4]||""})});
+var REMOTE=[],BID={};
+BASE.forEach(function(b){BID[b.id]=1});
+function all(){var h=LS.get("sfl_hidden",[]),ov={},ex=[],seen={};
+  REMOTE.forEach(function(r){if(BID[r.id])ov[r.id]=r;else if(!r.hidden&&r.data)ex.push(r.data)});
+  var l=BASE.map(function(b){var r=ov[b.id];return r?(r.hidden?null:r.data):b}).concat(ex,LS.get("sfl_custom",[]));
+  return l.filter(function(x){if(!x||seen[x.id]||h.indexOf(x.id)>=0)return false;seen[x.id]=1;return true})}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function imgUrl(u){u=(u||"").trim();var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w600":u}
 function bg(x){var h=hue(x.t),g="linear-gradient(160deg,hsl("+h+",60%,32%),hsl("+((h+50)%360)+",65%,12%))";if(x.img)return"background-image:linear-gradient(transparent 40%,rgba(0,0,0,.85)),url('"+esc(imgUrl(x.img))+"'),"+g;return"background-image:"+g}
@@ -135,7 +214,6 @@ function embed(u){
   if(/\.(mp4|webm|m3u8)(\?|$)/i.test(u))return{k:"v",s:u};
   return{k:"f",s:u};
 }
-
 /* ============ CATALOGUE AFFICHÉ ============ */
 var cat="Tout",query="";
 var CATS=["Tout","Films","Séries","Action","Drame","Comédie","Romance","Thriller","Famille"];
@@ -153,7 +231,18 @@ $("#grid").onclick=function(e){var c=e.target.closest(".card");if(c)openItem(c.d
 
 /* ============ LECTEUR ============ */
 var cur=null;
-function addView(id,ep){var v=LS.get("sfl_views",{});v[id]=(v[id]||0)+1;if(ep)v[id+":"+ep]=(v[id+":"+ep]||0)+1;LS.set("sfl_views",v)}
+var SB=!!(SB_URL&&SB_KEY);
+function sbH(tok,ex){var h={apikey:SB_KEY,"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;for(var k in ex||{})h[k]=ex[k];return h}
+function sbTok(){return LS.get("sfl_tok",null)}
+function sbRefresh(){var t=sbTok();if(!t||!t.r)return Promise.resolve(false);return fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbH(),body:JSON.stringify({refresh_token:t.r})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.access_token)return false;LS.set("sfl_tok",{a:d.access_token,r:d.refresh_token});return true}).catch(function(){return false})}
+function sbF(path,opt,adm){opt=opt||{};var ex=opt.headers,t=adm?sbTok():null;function go(tok){var o={method:opt.method,body:opt.body};o.headers=sbH(tok,ex);return fetch(SB_URL+path,o)}return go(t&&t.a).then(function(r){if(r.status===401&&adm&&t&&t.r)return sbRefresh().then(function(ok){return ok?go(sbTok().a):r});return r})}
+function sbLogin(email,pw){return fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbH(),body:JSON.stringify({email:email,password:pw})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.access_token)return false;LS.set("sfl_tok",{a:d.access_token,r:d.refresh_token});return true}).catch(function(){return false})}
+function sbList(tb,sel,adm){var out=[];function pg(o){return sbF("/rest/v1/"+tb+"?select="+sel+"&order=id&limit=1000&offset="+o,{},adm).then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))return out;out=out.concat(a);return a.length===1000?pg(o+1000):out})}return pg(0)}
+function sbSave(it,hid){return sbF("/rest/v1/titles",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{id:it.id,data:it,hidden:!!hid}])},true)}
+function sbDel(id){return sbF("/rest/v1/titles?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}},true)}
+function sbInc(key){if(!SB||isAdmin||LS.get("sfl_admin",null))return;try{fetch(SB_URL+"/rest/v1/rpc/add_view",{method:"POST",headers:sbH(),body:JSON.stringify({p_id:key})}).catch(function(){})}catch(e){}}
+function getViews(){var loc=LS.get("sfl_views",{});if(!SB)return Promise.resolve(loc);return sbList("views","id,n",false).then(function(l){var m={};l.forEach(function(d){m[d.id]=+d.n||0});return m}).catch(function(){return loc})}
+function addView(id,ep){var v=LS.get("sfl_views",{});v[id]=(v[id]||0)+1;if(ep)v[id+":"+ep]=(v[id+":"+ep]||0)+1;LS.set("sfl_views",v);sbInc(id);if(ep)sbInc(id+":"+ep)}
 function openItem(id){
   cur=all().filter(function(x){return x.id===id})[0];if(!cur)return;
   $("#pt").textContent=cur.t;$("#pm").classList.add("open");document.body.style.overflow="hidden";
@@ -178,51 +267,66 @@ function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.po
 function sha(s){return Promise.resolve(sha256(unescape(encodeURIComponent("sfl:"+s))))}
 var ADMIN_U="mardo1",ADMIN_H=["61c272d9703e881ada3d25edb8fff24965b4b78bfd9988538c0c1464f5a6ed52","7b56c00b916eb4e45cb27e0a643c96aab384b67875ce864bbc55d873227845e1"];
 function authUI(){
-  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="Nom d’utilisateur" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
+  $("#am").innerHTML='<div class="top"><h2>Connexion administrateur</h2><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel" style="max-width:380px"><input id="au" placeholder="'+(SB?"E-mail":"Nom d’utilisateur")+'" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="password" id="ap" placeholder="Mot de passe" autocomplete="current-password"><button class="btn red" id="al" style="width:100%">Se connecter</button><p id="ae" style="color:#ff6b6b"></p></div>';
   $("#am").classList.add("open");
   $("#ax").onclick=closeA;
   $("#al").onclick=function(){
     var u=$("#au").value.trim(),p=$("#ap").value;
+    if(SB){sbLogin(u,p).then(function(ok){if(ok){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}else $("#ae").textContent="Identifiants incorrects ou connexion impossible."});return}
     sha(p).then(function(h){
       if(u.toLowerCase()===ADMIN_U&&ADMIN_H.indexOf(h)>=0){isAdmin=true;LS.set("sfl_admin",{u:u});panel()}
       else $("#ae").textContent="Identifiants incorrects."});
   };
 }
-function openAuth(){isAdmin?panel():authUI()}
+function openAuth(){if(isAdmin)return panel();if(SB&&sbTok()){sbF("/auth/v1/user",{},true).then(function(r){if(r.ok){isAdmin=true;LS.set("sfl_admin",{u:"admin"});panel()}else authUI()}).catch(authUI);return}authUI()}
 $("#adm").onclick=$("#adm2").onclick=openAuth;
 function closeA(){$("#am").classList.remove("open")}
-function panel(){
-  var v=LS.get("sfl_views",{}),items=all(),tot=0;
+var editId=null;
+function setRemote(row){var i=-1;REMOTE.forEach(function(r,k){if(r.id===row.id)i=k});if(i>=0)REMOTE[i]=row;else REMOTE.push(row)}
+function panel(){getViews().then(panelR)}
+function panelR(v){
+  var items=all(),tot=0;editId=null;
   items.forEach(function(x){tot+=v[x.id]||0});
   var rows=items.slice().sort(function(a,b){return(v[b.id]||0)-(v[a.id]||0)}).map(function(x){
     var d="";if(x.type==="serie")d=x.e.map(function(_,i){return v[x.id+":"+(i+1)]?"É"+(i+1)+": "+v[x.id+":"+(i+1)]:""}).filter(Boolean).join(" · ");
-    return"<tr><td>"+esc(x.t)+"<br><small style='color:var(--mu)'>"+d+"</small></td><td>"+(x.type==="film"?"Film":"Série")+"</td><td><b>"+(v[x.id]||0)+"</b></td><td><button class='btn' data-del='"+x.id+"'>Retirer</button></td></tr>"}).join("");
+    return"<tr><td>"+esc(x.t)+"<br><small style='color:var(--mu)'>"+d+"</small></td><td>"+(x.type==="film"?"Film":"Série")+"</td><td><b>"+(v[x.id]||0)+"</b></td><td style='white-space:nowrap'>"+((SB||x.id[0]==="c")?"<button class='btn' data-edit='"+x.id+"'>Modifier</button> ":"")+"<button class='btn' data-del='"+x.id+"'>Retirer</button></td></tr>"}).join("");
   $("#am").innerHTML='<div class="top"><h2>Tableau de bord</h2><button class="btn" id="ao">Déconnexion</button><button class="btn red" id="ax">Fermer ✕</button></div><div class="panel">'+
   '<div class="stats"><div class="stat"><b>'+tot+'</b>Vues totales</div><div class="stat"><b>'+items.length+'</b>Titres</div><div class="stat"><b>'+items.filter(function(x){return x.type==="serie"}).length+'</b>Séries</div></div>'+
-  '<h3>Ajouter un film ou une série</h3><div class="row"><select id="nt"><option value="film">Film</option><option value="serie">Série</option></select><select id="ng">'+CATS.slice(3).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div>'+
+  '<h3 id="nh">Ajouter un film ou une série</h3><div class="row"><select id="nt"><option value="film">Film</option><option value="serie">Série</option></select><select id="ng">'+CATS.slice(3).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div>'+
   '<input id="nn" placeholder="Titre"><div class="row"><input id="ny" type="number" placeholder="Année" value="2026"><input id="ni" placeholder="Lien de l’image (facultatif)"></div>'+
-  '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button>'+
-  '<h3>Publier pour tous les visiteurs</h3><p style="color:var(--mu);font-size:14px;line-height:1.5">Les titres ajoutés ici restent sur cet appareil. Pour que tout le monde les voie : cliquez sur « Générer », copiez le texte, collez-le dans un fichier <b>catalog.json</b> à la racine de votre dépôt GitHub (à côté de index.html), puis enregistrez. Cloudflare met le site à jour.</p><button class="btn" id="agen" style="width:100%;margin-bottom:8px">Générer catalog.json</button><textarea id="aout" rows="6" readonly style="display:none"></textarea><button class="btn" id="acopy" style="display:none;width:100%">Copier le texte</button><h3>Statistiques par titre</h3><div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
+  '<textarea id="nl" rows="5" placeholder="Film : un lien vidéo. Série : un lien par ligne (un par épisode)."></textarea><button class="btn red" id="nadd" style="width:100%">Ajouter au site</button><button class="btn" id="ncancel" style="width:100%;margin-top:8px;display:none">Annuler la modification</button><p id="amsg" style="color:#ff6b6b"></p>'+
+  '<h3>Statistiques et gestion des titres</h3>'+(SB?'':'<p style="color:var(--mu);font-size:13px">Mode local : statistiques et ajouts visibles sur cet appareil seulement. Configurez Supabase pour les partager avec tous les visiteurs.</p>')+'<div class="wrap"><table><tr><th>Titre</th><th>Type</th><th>Vues</th><th></th></tr>'+rows+'</table></div></div>';
   $("#am").classList.add("open");
-  $("#ax").onclick=closeA;$("#ao").onclick=function(){isAdmin=false;try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
-  $("#agen").onclick=function(){var h=LS.get("sfl_hidden",[]),seen={},l=[];REMOTE.concat(LS.get("sfl_custom",[])).forEach(function(x){if(x&&h.indexOf(x.id)<0&&!seen[x.id]){seen[x.id]=1;l.push(x)}});var o=$("#aout");o.value=JSON.stringify(l,null,1);o.style.display="block";$("#acopy").style.display="block";o.select()};
-  $("#acopy").onclick=function(){var o=$("#aout");o.select();try{navigator.clipboard.writeText(o.value)}catch(e){document.execCommand("copy")}this.textContent="Copié ✓"};
+  $("#ax").onclick=closeA;
+  $("#ao").onclick=function(){isAdmin=false;LS.set("sfl_tok",null);try{localStorage.removeItem("sfl_admin")}catch(e){}closeA()};
+  function resetForm(){editId=null;$("#nh").textContent="Ajouter un film ou une série";$("#nadd").textContent="Ajouter au site";$("#ncancel").style.display="none";$("#nt").disabled=false;$("#nn").value="";$("#ni").value="";$("#nl").value="";$("#ny").value="2026"}
+  $("#ncancel").onclick=resetForm;
   $("#nadd").onclick=function(){
     var t=$("#nn").value.trim();if(!t)return;
     var ls=$("#nl").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
-    var it={id:"c"+Date.now(),type:$("#nt").value,t:t,g:$("#ng").value,y:$("#ny").value,img:$("#ni").value.trim()};
+    var it={id:editId||"c"+Date.now(),type:$("#nt").value,t:t,g:$("#ng").value,y:$("#ny").value,img:$("#ni").value.trim()};
     if(it.type==="film")it.v=ls[0]||"";else it.e=ls.length?ls:Array(10).fill("");
-    var c=LS.get("sfl_custom",[]);c.push(it);LS.set("sfl_custom",c);draw();panel();
+    if(SB){sbSave(it,false).then(function(r){if(!r.ok)throw 0;setRemote({id:it.id,data:it,hidden:false});draw();panel()}).catch(function(){$("#amsg").textContent="Échec de l’enregistrement : vérifiez la configuration Supabase et que vous êtes bien connecté."});return}
+    var c=LS.get("sfl_custom",[]),k=-1;c.forEach(function(x,i){if(x.id===it.id)k=i});if(k>=0)c[k]=it;else c.push(it);LS.set("sfl_custom",c);draw();panel();
   };
   $("#am").querySelector("table").onclick=function(e){
-    var id=e.target.dataset.del;if(!id)return;
+    var b=e.target,ed=b.dataset.edit,id=b.dataset.del;
+    if(ed){var x=all().filter(function(z){return z.id===ed})[0];if(!x)return;
+      editId=x.id;$("#nh").textContent="Modifier : "+x.t;$("#nadd").textContent="Enregistrer les modifications";$("#ncancel").style.display="block";
+      $("#nt").value=x.type;$("#nt").disabled=true;$("#ng").value=x.g;$("#nn").value=x.t;$("#ny").value=x.y;$("#ni").value=x.img||"";
+      $("#nl").value=x.type==="film"?(x.v||""):(x.e||[]).join("\n");$("#nh").scrollIntoView({behavior:"smooth"});return}
+    if(!id)return;
+    if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return}
+    if(SB){var it=all().filter(function(z){return z.id===id})[0];
+      var pr=BID[id]?sbSave(it,true):sbDel(id);
+      pr.then(function(r){if(!r.ok)throw 0;if(BID[id])setRemote({id:id,data:it,hidden:true});else REMOTE=REMOTE.filter(function(z){return z.id!==id});draw();panel()}).catch(function(){$("#amsg").textContent="Échec de la suppression."});return}
     if(id[0]==="c")LS.set("sfl_custom",LS.get("sfl_custom",[]).filter(function(x){return x.id!==id}));
     else{var h=LS.get("sfl_hidden",[]);h.push(id);LS.set("sfl_hidden",h)}
     draw();panel();
   };
 }
 chips();draw();
-try{fetch("catalog.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)){REMOTE=a;draw()}}).catch(function(){})}catch(e){}
+if(SB)sbList("titles","id,data,hidden",false).then(function(l){REMOTE=l;draw()}).catch(function(){});
 </script>
 </body>
 </html>
